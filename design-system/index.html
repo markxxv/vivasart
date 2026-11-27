@@ -1,0 +1,1750 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VIVASART — Design System · Tailwind CSS 4</title>
+  <meta name="description" content="Дизайн-система vivasart.com: токены, компоненты и правила для пересборки сайта на GatsbyJS + Tailwind CSS 4.">
+  <meta name="theme-color" content="#cc0000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS v4 (browser build) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Lucide icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style type="text/tailwindcss">
+    /* =====================================================================
+       1. TOKENS — перенесите этот блок в src/styles/global.css (Gatsby)
+       ===================================================================== */
+    @theme static {
+      /* Fonts */
+      --font-sans: "Inter", "Inter var", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, "Noto Sans", sans-serif;
+      --font-quote: Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+
+      /* Brand */
+      --color-brand: #de0000;
+      --color-brand-600: #cc0000;
+      --color-brand-50: #fff1f1;
+
+      /* Ink (text) */
+      --color-ink: #222222;
+      --color-ink-soft: #333333;
+      --color-ink-heading: #404041;
+      --color-graphite: #555555;
+      --color-subtle: #666666;
+      --color-label: #777777;
+      --color-muted: #999999;
+
+      /* Lines */
+      --color-line-strong: #cccccc;
+      --color-line: #dddddd;
+      --color-divider: #e1e1e1;
+      --color-line-soft: #eeeeee;
+
+      /* Surfaces */
+      --color-paper: #ffffff;
+      --color-canvas: #f8f8f8;
+      --color-mist: #f5f5f5;
+      --color-sand: #ebe9e3;
+      --color-watermark: #ececec;
+      --color-night: #111111;
+      --color-night-800: #171717;
+      --color-night-700: #1f1f1f;
+      --color-night-500: #444444;
+
+      /* Accents */
+      --color-highlight: #ffff00;
+      --color-sun: #fdd947;
+      --color-link: #548fff;
+      --color-link-underline: #e2ecff;
+      --color-code: #dd4a68;
+      --color-success: #2ecc71;
+      --color-error: #ff7979;
+
+      /* Type scale (px из оригинала → rem) */
+      --text-caption: 0.75rem;     --text-caption--line-height: 1.4;   /* 12 */
+      --text-meta: 0.8125rem;      --text-meta--line-height: 1.4;      /* 13 */
+      --text-small: 0.875rem;      --text-small--line-height: 1.5;     /* 14 */
+      --text-note: 0.9375rem;      --text-note--line-height: 1.6;      /* 15 */
+      --text-ui: 1rem;             --text-ui--line-height: 1.5;        /* 16 */
+      --text-body: 1.125rem;       --text-body--line-height: 1.625;    /* 18 — базовый */
+      --text-body-lg: 1.25rem;     --text-body-lg--line-height: 1.6;   /* 20 — статьи */
+      --text-lead: 1.375rem;       --text-lead--line-height: 1.6;      /* 22 */
+      --text-subtitle: 1.5rem;     --text-subtitle--line-height: 1.35; /* 24 */
+      --text-title-sm: 1.625rem;   --text-title-sm--line-height: 1.2;  /* 26 */
+      --text-title: 1.75rem;       --text-title--line-height: 1.2;     /* 28 */
+      --text-display-sm: 2rem;     --text-display-sm--line-height: 1.1;/* 32 */
+      --text-display: 2.5rem;      --text-display--line-height: 1;     /* 40 */
+      --text-display-md: 2.625rem; --text-display-md--line-height: 1.1;/* 42 */
+      --text-display-lg: 3.25rem;  --text-display-lg--line-height: 1.1;/* 52 */
+      --text-hero: 3.875rem;       --text-hero--line-height: 1;        /* 62 */
+
+      /* Breakpoints = Bootstrap 4 grid (чтобы вёрстка не «поехала») */
+      --breakpoint-sm: 36rem;    /* 576  */
+      --breakpoint-md: 48rem;    /* 768  */
+      --breakpoint-lg: 62rem;    /* 992  */
+      --breakpoint-xl: 75rem;    /* 1200 */
+      --breakpoint-2xl: 81.25rem;/* 1300 → container 1280 */
+
+      /* Containers */
+      --container-site: 80rem;    /* 1280 */
+      --container-article: 50rem; /* 800  */
+      --container-lead: 43.75rem; /* 700  */
+
+      /* Radii */
+      --radius-xs: 3px;      /* legacy: инпуты, code */
+      --radius-sm: 4px;      /* browser-mockup */
+      --radius-card: 10px;   /* phone-mockup */
+      /* --radius-xl (0.75rem) — стандарт Tailwind, используется для ВСЕХ кнопок */
+
+      /* Shadows */
+      --shadow-browser: 0 1px 2px rgb(0 0 0 / .07), 0 2px 4px rgb(0 0 0 / .07), 0 4px 8px rgb(0 0 0 / .07), 0 8px 16px rgb(0 0 0 / .07), 0 16px 32px rgb(0 0 0 / .07), 0 32px 64px rgb(0 0 0 / .07);
+      --shadow-card: 0 1px 2px rgb(0 0 0 / .04), 0 8px 24px rgb(0 0 0 / .06);
+      --shadow-focus: 0 0 0 3px rgb(84 143 255 / .5);
+
+      /* Motion */
+      --ease-swing: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      --ease-mask: cubic-bezier(0.17, 0.67, 0.83, 0.67);
+      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+      --animate-swing-in: swing-in-top 0.7s var(--ease-swing) both;
+      --animate-mask-sweep: mask-sweep 1s var(--ease-mask) both;
+      --animate-mask-text: mask-text 0s forwards 0.4s;
+      --animate-pulse-ring: pulse-ring 1.5s ease-out infinite;
+      --animate-fade-up: fade-up 1s var(--ease-smooth) both;
+
+      @keyframes swing-in-top {
+        0%   { transform: rotateX(-100deg); transform-origin: top; opacity: 0; }
+        100% { transform: rotateX(0);       transform-origin: top; opacity: 1; }
+      }
+      @keyframes mask-sweep {
+        0%   { transform: translate3d(-100%, 0, 0); }
+        100% { transform: translate3d(110%, 0, 0); }
+      }
+      @keyframes mask-text { from { color: transparent; } to { color: inherit; } }
+      @keyframes pulse-ring {
+        from { transform: scale(.5); opacity: 1; }
+        to   { transform: scale(2);  opacity: 0; }
+      }
+      @keyframes fade-up {
+        from { opacity: 0; transform: translateY(24px); }
+        to   { opacity: 1; transform: none; }
+      }
+    }
+
+    /* Durations (не namespace Tailwind — обычные переменные) */
+    :root {
+      --dur-fast: 200ms;   /* заливка кнопки */
+      --dur-base: 300ms;   /* оверлеи, opacity */
+      --dur-slow: 500ms;   /* «шторки» .wipe, подчёркивания */
+      --dur-drift: 2s;     /* «дрейф» стрелки в кнопке — как на сайте */
+    }
+
+    /* =====================================================================
+       2. TOUCH-SAFE HOVER
+       hover-fine: — hover только там, где есть настоящий курсор.
+       На iOS/Android эти стили не применяются → нет «залипания» hover
+       и не нужен двойной тап.
+       ===================================================================== */
+    @custom-variant hover-fine {
+      @media (hover: hover) and (pointer: fine) {
+        &:hover { @slot; }
+      }
+    }
+    @custom-variant touch (@media (hover: none), (pointer: coarse));
+    @custom-variant can-hover (@media (hover: hover) and (pointer: fine));
+
+    /* =====================================================================
+       3. BASE
+       ===================================================================== */
+    @layer base {
+      html { @apply scroll-smooth; -webkit-text-size-adjust: 100%; }
+      body {
+        @apply bg-canvas font-sans text-body text-ink antialiased;
+        font-feature-settings: "kern";
+        font-synthesis: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      ::selection { @apply bg-highlight text-ink; }
+      a { @apply text-inherit no-underline; }
+      a, button, [role="button"], input, select, textarea, label, summary {
+        touch-action: manipulation; /* убирает задержку 300ms и double-tap zoom */
+      }
+      :focus-visible { outline: 2px solid var(--color-link); outline-offset: 3px; }
+      img, svg, video { @apply block max-w-full; }
+      figure { @apply m-0 p-0; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: .01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: .01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    }
+
+    /* =====================================================================
+       4. COMPONENTS (BEM + @apply)
+       ===================================================================== */
+    @layer components {
+
+      /* ---------- Layout ---------- */
+      .wrap { @apply mx-auto w-full max-w-site px-4; }
+      .section { @apply relative py-10 lg:py-[90px]; }
+      .section--dark { @apply bg-night text-paper; }
+      .section--sand { @apply bg-sand; }
+      .section--paper { @apply bg-paper; }
+      .section__head { @apply mb-8 flex items-center justify-between gap-4; }
+      .section__title {
+        @apply relative m-0 inline-block text-title-sm font-bold text-ink-soft lg:text-display-md;
+        &::after {
+          content: "";
+          @apply pointer-events-none absolute top-1/2 -left-[130px] mt-px h-px w-[100px] bg-line-strong;
+        }
+      }
+      .section--dark .section__title { @apply text-paper; }
+      .section__more {
+        @apply border-b border-line-strong text-caption font-light tracking-[1px] text-muted uppercase transition-colors duration-(--dur-base);
+        @apply hover-fine:border-brand hover-fine:text-brand;
+        &:active { @apply text-brand; }
+      }
+      .lead { @apply mb-[1.8em] max-w-lead text-lead leading-[1.6] font-light text-muted; }
+      .lead--center { @apply mx-auto text-center; }
+      .divider-v { @apply mx-auto block h-[120px] w-px bg-line-soft md:h-[300px]; }
+
+      /* Водяной знак (замена фоновым SVG «DESIGN», «SERVICES»…) */
+      .watermark {
+        @apply pointer-events-none absolute inset-x-0 top-1/2 -z-10 -translate-y-1/2 text-center leading-none font-black tracking-tight text-watermark uppercase select-none;
+        font-size: clamp(4rem, 17vw, 15rem);
+      }
+
+      /* ---------- Buttons (rounded-xl) ---------- */
+      .btn {
+        --btn-fg: var(--color-brand);
+        --btn-fg-active: var(--color-paper);
+        --btn-fill: var(--color-brand);
+        --btn-border: var(--color-brand);
+        @apply relative inline-flex min-h-11 cursor-pointer items-center justify-center gap-3 rounded-xl border-2 px-10 py-[13px] text-center text-body font-normal no-underline select-none;
+        color: var(--btn-fg);
+        border-color: var(--btn-border);
+        background-color: transparent;
+        /* «заливка слева направо» — анимация с сайта */
+        background-image: linear-gradient(90deg, var(--btn-fill) 50%, transparent 50%);
+        background-size: 200% 100%;
+        background-position: 100% 0;
+        transition: background-position var(--dur-fast) ease-in-out, color var(--dur-fast) ease-in-out, transform 120ms ease-out, box-shadow var(--dur-fast);
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .btn__icon {
+        @apply pointer-events-none size-5 shrink-0;
+        transition: translate var(--dur-drift) var(--ease-smooth);
+      }
+      /* hover только для мыши / трекпада */
+      @media (hover: hover) and (pointer: fine) {
+        .btn:hover { background-position: 0 0; color: var(--btn-fg-active); }
+        .btn:hover .btn__icon { translate: 10px 0; }
+      }
+      /* клавиатура — то же состояние, что и hover */
+      .btn:focus-visible { background-position: 0 0; color: var(--btn-fg-active); outline: none; box-shadow: var(--shadow-focus); }
+      .btn:focus-visible .btn__icon { translate: 10px 0; }
+      /* тач — мгновенный отклик на нажатие, без «залипания» */
+      .btn:active { background-position: 0 0; color: var(--btn-fg-active); transform: scale(.98); transition-duration: 0s, 0s, 120ms, 0s; }
+      .btn:disabled, .btn[aria-disabled="true"] { @apply pointer-events-none cursor-not-allowed opacity-40; }
+
+      .btn--solid { --btn-fg: var(--color-paper); --btn-fill: var(--color-brand-600); @apply bg-brand; }
+      .btn--light { --btn-fg: var(--color-paper); --btn-fg-active: var(--color-night); --btn-fill: var(--color-paper); --btn-border: var(--color-paper); }
+      .btn--dark  { --btn-fg: var(--color-night); --btn-fill: var(--color-night); --btn-border: var(--color-night); }
+      .btn--sm { @apply min-h-10 gap-2 px-[30px] py-[10px] text-ui; }
+      .btn--block { @apply flex w-full; }
+      .btn--icon { @apply size-11 min-h-0 gap-0 p-0; }
+      .btn.is-loading { @apply pointer-events-none; }
+      .btn.is-loading .btn__icon { animation: spin 1s linear infinite; }
+      @keyframes spin { to { rotate: 360deg; } }
+
+      /* ---------- Links ---------- */
+      .link { @apply text-link underline decoration-link-underline decoration-2 underline-offset-2 transition-colors duration-(--dur-base); @apply hover-fine:decoration-link; }
+      .link-anim {
+        @apply relative inline-block;
+        &::after {
+          content: "";
+          @apply pointer-events-none absolute bottom-0 left-0 h-0.5 w-full origin-left scale-x-0 bg-line;
+          transition: scale var(--dur-slow) var(--ease-smooth);
+        }
+        &:focus-visible::after, &:active::after { @apply scale-x-100; }
+      }
+      @media (hover: hover) and (pointer: fine) { .link-anim:hover::after { @apply scale-x-100; } }
+      .link-anim--brand::after { @apply bg-brand; }
+
+      /* «Шторка» .wlh — белая заливка фона слева направо */
+      .wipe {
+        @apply relative isolate;
+        &::before {
+          content: "";
+          @apply pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 bg-paper;
+          transition: scale var(--dur-slow) var(--ease-smooth);
+        }
+        &:focus-within::before { @apply scale-x-100; }
+      }
+      @media (hover: hover) and (pointer: fine) { .wipe:hover::before { @apply scale-x-100; } }
+
+      /* Reveal-маска для заголовков (.fo-mask) */
+      .reveal-mask {
+        @apply relative inline-block overflow-hidden;
+        & > span { color: transparent; animation: var(--animate-mask-text); }
+        &::after {
+          content: "";
+          @apply pointer-events-none absolute inset-0 bg-highlight mix-blend-multiply;
+          transform: translate3d(110%, 0, 0);
+          animation: var(--animate-mask-sweep);
+        }
+      }
+      .reveal-mask--delay > span { animation-delay: .6s; }
+      .reveal-mask--delay::after { animation-delay: .2s; }
+
+      /* ---------- Tags ---------- */
+      .tag { @apply inline-block text-caption tracking-[1px] text-muted uppercase; }
+      .tag--brand { @apply text-brand; }
+      .tag-list { @apply m-0 flex flex-wrap gap-x-2 gap-y-1; }
+      .tag-cloud { @apply flex flex-wrap gap-x-5 gap-y-2; }
+      .tag-cloud__link {
+        @apply inline-flex min-h-9 items-center text-ui underline decoration-line-strong underline-offset-4 transition-colors duration-(--dur-base);
+        @apply hover-fine:text-brand hover-fine:decoration-brand;
+        &:active { @apply text-brand; }
+      }
+      .tag-cloud__link--active { @apply font-bold text-brand decoration-brand; }
+
+      /* ---------- Site header ---------- */
+      .site-header { @apply relative z-40 bg-canvas py-[7px]; }
+      .site-header--transparent { @apply bg-transparent; }
+      .site-header__inner { @apply flex items-center justify-between; }
+      .site-header__logo { @apply inline-flex min-h-11 items-center; }
+      .site-header__logo img { @apply h-[21px] w-auto; }
+      .site-header__nav { @apply hidden items-center md:flex; }
+      .site-header__toggle {
+        @apply inline-flex size-11 items-center justify-center rounded-xl text-ink-soft md:hidden;
+        &:active { @apply bg-line-soft; }
+      }
+      .nav-link {
+        @apply inline-flex min-h-11 items-center px-3 text-body font-light tracking-[-0.02em] text-ink-soft transition-colors duration-(--dur-base) lg:px-4;
+        @apply hover-fine:text-brand;
+        &:active { @apply text-brand; }
+      }
+      .nav-link--active { @apply text-brand; }
+      .lang-switch { @apply ml-2 flex items-center; }
+      .lang-switch__link {
+        @apply relative inline-flex min-h-11 items-center px-2.5 text-meta font-light text-muted transition-colors duration-(--dur-base) hover-fine:text-brand;
+        &:not(:last-child)::after {
+          content: "";
+          @apply pointer-events-none absolute -right-px h-[22px] w-px rotate-[14deg] bg-divider;
+        }
+      }
+      .lang-switch__link--active { @apply font-medium text-ink; }
+
+      /* Mobile nav */
+      .mobile-nav {
+        @apply absolute inset-x-0 top-full z-50 hidden bg-night pb-6 md:hidden;
+        perspective: 800px;
+      }
+      .mobile-nav.is-open { @apply block; animation: var(--animate-swing-in); }
+      .mobile-nav__link {
+        @apply flex min-h-14 items-center justify-between border-b border-white/5 px-6 text-subtitle font-light text-paper/80 transition-colors;
+        &:active { @apply bg-white/5 text-paper; }
+      }
+      .mobile-nav__link svg { @apply size-5 text-paper/30; }
+      .mobile-nav__footer { @apply mt-4 flex flex-col items-center gap-2 text-small text-muted; }
+      .mobile-nav .lang-switch__link::after { @apply bg-night-500; }
+
+      /* Вертикальные контакты по краям экрана (.main_email / .main_phone) */
+      .side-link {
+        @apply fixed z-30 hidden items-center gap-3 text-caption tracking-[1px] text-muted uppercase transition-colors md:inline-flex;
+        @apply hover-fine:text-brand;
+        &::before { content: ""; @apply pointer-events-none h-px w-[60px] bg-muted; }
+      }
+      .side-link--left { @apply bottom-[70px] left-6 origin-bottom-left -rotate-90; }
+      .side-link--right { @apply top-24 right-6 origin-top-right rotate-90; }
+
+      /* ---------- Hero (.main_header) ---------- */
+      .hero { @apply relative isolate overflow-hidden py-[60px] text-center text-ink-heading md:py-[120px]; }
+      .hero__title { @apply m-0 text-display font-black md:text-hero; }
+      .hero__accent { @apply mt-2 block text-body font-light text-muted not-italic sm:text-title-sm sm:font-bold sm:text-ink-heading; }
+      .hero__subtitle { @apply mt-6 mb-0 text-subtitle font-light; }
+      .hero__caption { @apply mt-2 text-small font-light text-muted; }
+      .hero__nav { @apply mt-10 grid grid-cols-1 gap-2.5 min-[321px]:grid-cols-2 lg:mt-[60px] lg:flex lg:flex-wrap lg:justify-center lg:gap-0; }
+      .hero__link {
+        @apply relative inline-flex min-h-11 items-center px-2 text-meta leading-none font-black text-inherit sm:text-body lg:px-5;
+        &::after {
+          content: "";
+          @apply pointer-events-none absolute bottom-1 left-2 h-0.5 bg-brand lg:left-5;
+          right: 100%;
+          transition: right .4s var(--ease-smooth);
+        }
+        &:focus-visible::after, &:active::after { @apply right-2 lg:right-5; }
+      }
+      @media (hover: hover) and (pointer: fine) { .hero__link:hover::after { @apply right-2 lg:right-5; } }
+      .hero__index { @apply mr-1.5 text-[0.5rem] font-light opacity-40 sm:text-caption; }
+
+      /* ---------- Intro card (.main_about) ---------- */
+      .intro { @apply grid items-center md:grid-cols-2; }
+      .intro__card { @apply relative z-10 bg-paper p-[30px] pt-[60px] leading-[1.6] lg:-mr-[60px] lg:p-[90px] lg:pb-[60px]; }
+      .intro__title { @apply m-0 text-center text-[3.4375rem] leading-[0.6] font-black; }
+      .intro__title small { @apply text-title-sm; }
+      .intro__photo img { @apply h-auto w-full; }
+
+      /* ---------- Service card (.main_services .item) ---------- */
+      .service-grid { @apply grid gap-x-8 md:grid-cols-2 md:pl-[16.66%]; }
+      .service-card { @apply mb-[30px] rounded-xl p-5 xl:pr-10; }
+      .service-card__title { @apply mt-0 mb-3 flex items-center gap-5 text-subtitle font-bold; }
+      .service-card__icon { @apply size-[30px] shrink-0 text-brand; stroke-width: 1.5; }
+      .service-card__label {
+        @apply inline-block border-b border-muted pb-[5px];
+        transition: padding-right var(--dur-slow) var(--ease-smooth);
+      }
+      .service-card__text { @apply m-0 text-note text-graphite; }
+      @media (hover: hover) and (pointer: fine) { .service-card:hover .service-card__label { @apply pr-5; } }
+      .service-card:focus-within .service-card__label { @apply pr-5; }
+
+      /* ---------- Portfolio card (.main_folio .item) ---------- */
+      .folio-grid { @apply flex snap-x snap-mandatory gap-1 overflow-x-auto overscroll-x-contain lg:grid lg:grid-cols-2 lg:overflow-visible; scrollbar-width: none; }
+      .folio-grid--thumbs { @apply grid snap-none grid-cols-2 overflow-visible sm:grid-cols-3 lg:grid-cols-6; }
+      .folio-card { @apply relative block min-w-[80%] snap-start overflow-hidden bg-night lg:min-w-0; }
+      .folio-card__media img { @apply aspect-[12/7] h-auto w-full object-cover; }
+      /* Подпись: на ТАЧ — видна всегда (градиент внизу), без двойного тапа */
+      .folio-card__overlay {
+        @apply pointer-events-none absolute inset-x-0 bottom-0 flex flex-col justify-end gap-1 bg-linear-to-t from-black/85 to-transparent p-5 pt-16 font-light text-paper;
+        transition: opacity var(--dur-base) var(--ease-smooth);
+      }
+      .folio-card__arrow { @apply absolute top-5 right-5 size-6 opacity-0; }
+      .folio-card__title { @apply text-caption tracking-[1px] uppercase sm:text-small; }
+      .folio-card__year { @apply text-meta opacity-60; }
+      .folio-card:active .folio-card__media img { @apply opacity-80; }
+      /* Мышь: оверлей появляется по hover (как на сайте) */
+      @media (hover: hover) and (pointer: fine) {
+        .folio-card__overlay { @apply inset-[15px] bottom-5 bg-none bg-black/80 p-10 opacity-0; }
+        .folio-card__arrow { @apply opacity-100; }
+        .folio-card:hover .folio-card__overlay { @apply opacity-100; }
+      }
+      .folio-card:focus-visible { outline-offset: -3px; }
+      .folio-card:focus-visible .folio-card__overlay { @apply opacity-100; }
+
+      /* Плитка страницы «Портфолио» с вертикальной подписью */
+      .folio-tile { @apply flex flex-row-reverse gap-3; }
+      .folio-tile__media { @apply block overflow-hidden border border-paper; }
+      .folio-tile__media img { @apply h-auto w-full; transition: scale var(--dur-slow) var(--ease-smooth); }
+      .folio-tile__title { @apply m-0 max-h-[170px] text-caption leading-[1.2] font-light uppercase; writing-mode: vertical-rl; }
+      @media (hover: hover) and (pointer: fine) { .folio-tile:hover .folio-tile__media img { scale: .9; } }
+      .folio-tile:active .folio-tile__media img { scale: .97; }
+
+      /* ---------- Post list (блог на главной) ---------- */
+      .post-list { @apply md:ml-[16.66%]; }
+      .post-item { @apply relative border-b border-line py-5 pl-5; }
+      .post-item__title { @apply m-0 text-title leading-tight font-bold; }
+      .post-item__link { @apply block; }
+      .post-item__link::after { content: ""; @apply absolute inset-0; } /* вся карточка кликабельна */
+      .post-item .tag-list { @apply mt-2; }
+
+      /* ---------- Lab card (сетка «Лаборатория») ---------- */
+      .lab-grid { @apply grid gap-x-8 gap-y-2 md:grid-cols-3; }
+      .lab-card { @apply relative p-4; }
+      .lab-card__tags { @apply flex min-h-8 flex-wrap gap-2 border-b border-black pb-[5px] text-small text-muted; }
+      .lab-card__title { @apply mt-3 mb-0 text-body-lg leading-[1.1] font-bold; }
+      .lab-card__link::after { content: ""; @apply absolute inset-0; }
+
+      /* ---------- List item (страницы /blog и /lab) ---------- */
+      .entry { @apply border-b-2 border-ink-soft; }
+      .entry__link { @apply flex items-center justify-between gap-6 px-4 py-[30px]; }
+      .entry__title { @apply m-0 mb-2.5 text-title-sm font-bold md:text-title; }
+      .entry__arrow {
+        @apply size-[30px] shrink-0 text-ink-soft;
+        transition: translate .4s var(--ease-smooth), color .4s;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .entry__link:hover .entry__arrow { @apply -translate-x-2.5 text-brand; }
+      }
+      .entry__link:focus-visible .entry__arrow, .entry__link:active .entry__arrow { @apply -translate-x-2.5 text-brand; }
+
+      /* ---------- Dash list (.calify) ---------- */
+      .dash-list { @apply m-0 list-none p-0; }
+      .dash-list__item {
+        @apply relative py-2.5 pl-10 font-light;
+        &::after {
+          content: "";
+          @apply pointer-events-none absolute top-1/2 left-0 h-px w-[30px] bg-brand;
+          transition: background-color var(--dur-slow), width var(--dur-slow);
+        }
+      }
+      @media (hover: hover) and (pointer: fine) { .dash-list__item:hover::after { @apply w-[34px] bg-sun; } }
+
+      /* ---------- Price list (.pricing) ---------- */
+      .price-list__title { @apply mb-[1.3em] text-subtitle font-bold; }
+      .price-row { @apply my-0 flex items-center justify-between gap-4 border-b border-dotted border-line-soft py-3; }
+      .price-row__value { @apply shrink-0 font-bold whitespace-nowrap; }
+      .price-row__value small { @apply text-small font-normal; }
+
+      /* ---------- Clients ---------- */
+      .logo-wall { @apply flex flex-wrap items-center justify-center gap-5; }
+      .logo-wall img { @apply h-[65px] w-auto mix-blend-multiply; }
+
+      /* ---------- Timeline (CV на «Обо мне») ---------- */
+      .timeline { @apply m-0 list-none p-0 text-center; }
+      .timeline__item { @apply py-[15px] text-body-lg; }
+      .timeline__period { @apply mr-1 font-bold; }
+      .timeline__place { @apply block text-ui opacity-60; }
+      .timeline__break { @apply pt-8 text-caption font-bold tracking-[2px] text-ink-soft uppercase; }
+
+      /* ---------- Contact card ---------- */
+      .contact-list { @apply flex flex-col items-center justify-center font-light lg:flex-row; }
+      .contact-card { @apply relative p-2.5 lg:min-w-[350px] lg:p-3; }
+      .contact-card__country { @apply mb-2 flex items-center gap-2 text-subtitle font-bold; }
+      .contact-card__flag { @apply text-[1.75rem] leading-none; }
+      .contact-card__phone { @apply inline-flex min-h-11 items-center gap-2 text-title-sm hover-fine:text-brand; }
+      .contact-card__phone small { @apply text-[0.8em] text-muted; }
+      .contact-card__mail { @apply mt-1 inline-flex min-h-11 items-center gap-2 opacity-60 hover-fine:text-brand hover-fine:opacity-100; }
+      .status-dot {
+        @apply pointer-events-none absolute top-2.5 -left-2.5 size-5 rounded-full bg-success;
+        &::after {
+          content: "";
+          @apply absolute -top-[5px] -left-[5px] size-[30px] rounded-full border border-success;
+          animation: var(--animate-pulse-ring);
+        }
+      }
+
+      /* ---------- Form (.flat_form) ---------- */
+      .form { @apply mx-auto block max-w-article py-[60px] lg:py-[90px]; }
+      .form__title { @apply mt-0 mb-[30px] text-subtitle font-bold lg:text-title; }
+      .form__grid { @apply grid gap-x-[30px] lg:grid-cols-2; }
+      .field { @apply relative mb-[30px]; }
+      .field__label { @apply pointer-events-none absolute top-1 left-[15px] text-small font-light text-label; }
+      .field__input {
+        @apply block w-full appearance-none rounded-xs border border-paper bg-paper px-[15px] pt-6 pb-2 text-lead text-ink outline-none;
+        transition: box-shadow var(--dur-fast), border-color var(--dur-fast);
+        &:focus { box-shadow: var(--shadow-focus); }
+      }
+      textarea.field__input { @apply min-h-[150px] resize-y; }
+      .field--error .field__input { @apply border-error; box-shadow: 0 0 0 3px rgb(255 121 121 / .35); }
+      .field__hint { @apply mt-1.5 block text-small text-muted; }
+      .field--error .field__hint { @apply text-error; }
+      .form__message { @apply -mt-4 mb-6 flex items-center gap-2 text-ui; }
+      .form__message--success { @apply text-success; }
+      .form__message--error { @apply text-error; }
+      .form-section { @apply bg-canvas; }
+
+      /* ---------- Pagination ---------- */
+      .pagination { @apply mb-[60px] flex flex-wrap items-center justify-center gap-1 text-center; }
+      .pagination__item {
+        @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-3 text-body transition-colors duration-(--dur-base);
+        @apply hover-fine:text-brand;
+        &:active { @apply bg-line-soft; }
+      }
+      .pagination__item--current { @apply bg-ink-soft font-bold text-paper hover-fine:text-paper; }
+      .pagination__item--edge { @apply text-small text-muted; }
+
+      /* ---------- Breadcrumbs (новый компонент, на сайте отсутствует) ---------- */
+      .breadcrumbs { @apply flex flex-wrap items-center gap-1 text-small text-muted; }
+      .breadcrumbs__link { @apply inline-flex min-h-9 items-center transition-colors hover-fine:text-brand; }
+      .breadcrumbs__sep { @apply size-3.5 text-line-strong; }
+      .breadcrumbs__current { @apply text-ink-soft; }
+
+      /* ---------- Article (.node) ---------- */
+      .article { @apply mx-auto max-w-article px-4 py-[60px] text-body-lg leading-[1.3]; }
+      .article__tags {
+        @apply relative mb-4 flex items-center gap-2;
+        &::before { content: ""; @apply pointer-events-none absolute -left-[100px] hidden h-px w-[90px] bg-line-soft lg:block; }
+      }
+      .article__title { @apply mt-0 mb-[1em] text-display-sm font-extrabold lg:text-display-md; }
+      .article :where(h2, h3, h4) { @apply mt-[1.4em] mb-[1em] leading-[1.1] font-extrabold; }
+      .article :where(ul) { @apply list-disc pl-6 marker:text-brand; }
+      .article :where(ol) { @apply list-decimal pl-6 marker:text-brand; }
+      .article :where(p, li) { @apply my-[1.2em] leading-[1.6]; }
+      .article :where(a:not([class])) { @apply text-link underline decoration-link-underline decoration-2 underline-offset-2; }
+      .article :where(code:not(pre code)) { @apply inline-block rounded-xs bg-canvas px-2.5 py-px font-mono text-[0.8em] text-code; }
+      .article :where(pre) { @apply my-[30px] overflow-auto bg-[#f7f7f7] p-4 font-mono text-small md:p-10; }
+      .article :where(hr) { @apply mt-[2em] h-px border-0 bg-linear-to-r from-transparent via-brand to-transparent; }
+      .article :where(table) { @apply my-4 w-full border-collapse; }
+      .article :where(td, th) { @apply border-b border-line-soft py-[15px] text-left; }
+      .article :where(tr) { transition: background-color .4s; }
+      @media (hover: hover) and (pointer: fine) { .article tbody tr:hover { @apply bg-highlight; } }
+      .blockquote {
+        @apply relative mx-0 my-8 bg-mist p-[30px] pt-12 text-ui;
+        &::after { content: "“"; @apply pointer-events-none absolute top-1 left-2.5 font-quote text-[4.5rem] leading-none text-brand; }
+      }
+      .blockquote__author { @apply mt-3 block font-bold; }
+
+      /* Feature card (.node_card) */
+      .feature-card { @apply relative mx-auto flex max-w-article flex-wrap gap-5 px-4 py-[30px] text-body-lg lg:flex-nowrap; }
+      .feature-card__media { @apply w-20 shrink-0 text-brand lg:absolute lg:-left-[190px] lg:w-[150px]; }
+      .feature-card__media svg { @apply size-20 lg:size-[120px]; stroke-width: 1; }
+      .feature-card__number {
+        @apply flex size-20 shrink-0 items-center justify-center rounded-full border-[3px] border-brand text-[2.625rem] font-light text-brand lg:absolute lg:-left-[130px] lg:size-[100px] lg:text-[3.25rem];
+      }
+      .feature-card__title { @apply mt-0 text-display-sm font-bold; }
+      .feature-card__text { @apply my-[1.2em] leading-[1.6]; }
+
+      /* ---------- Mockups ---------- */
+      .browser-frame {
+        @apply relative mx-auto my-8 block w-full max-w-[1300px] overflow-hidden rounded-sm bg-night-800 pt-10 shadow-browser;
+      }
+      .browser-frame__dots { @apply pointer-events-none absolute top-3.5 left-4 flex gap-2; }
+      .browser-frame__dot { @apply size-[13px] rounded-full; }
+      .browser-frame__bar { @apply pointer-events-none absolute top-2.5 right-10 left-[90px] h-[22px] rounded-xs border border-[#313131]; }
+      .browser-frame--light { @apply bg-paper; }
+      .browser-frame--light .browser-frame__bar { @apply border-line; }
+
+      .phone-frame {
+        @apply relative isolate m-2.5 w-[260px] shrink-0 overflow-hidden rounded-card border border-night-700 bg-night;
+        &::before { content: ""; @apply pointer-events-none absolute -top-[33px] right-[60px] left-[60px] z-10 h-[45px] rounded-[30px] bg-night-700; }
+        &::after {
+          content: "";
+          @apply pointer-events-none absolute bottom-2.5 left-1/2 -ml-[55px] h-1 w-[110px] rounded-xs bg-[#c8c8c8] opacity-50;
+          transition: translate .4s var(--ease-smooth);
+        }
+      }
+      @media (hover: hover) and (pointer: fine) { .phone-frame:hover::after { translate: 0 -5px; } }
+      .gallery-scroll { @apply flex snap-x gap-2 overflow-x-auto pb-2 lg:justify-center; }
+
+      /* ---------- Footer ---------- */
+      .site-footer { @apply bg-night py-20 text-[#eee]; }
+      .footer-nav { @apply flex flex-col justify-between gap-6 md:flex-row md:flex-wrap; }
+      .footer-nav__link { @apply block text-title font-extrabold text-[#eee]; }
+      .footer-nav__caption {
+        @apply block border-b border-night-500 pt-[5px] pb-[30px] text-small font-normal opacity-40;
+        transition: border-color var(--dur-slow), opacity var(--dur-slow);
+      }
+      @media (hover: hover) and (pointer: fine) { .footer-nav__link:hover .footer-nav__caption { @apply border-paper opacity-70; } }
+      .footer-nav__link:active .footer-nav__caption, .footer-nav__link:focus-visible .footer-nav__caption { @apply border-paper opacity-70; }
+      .footer-line { @apply mt-[60px] flex flex-wrap items-center justify-between gap-4 text-small text-subtle; }
+      .footer-line a { @apply text-subtle hover-fine:text-paper; }
+
+      /* ---------- AOS-замена (fade-up по IntersectionObserver) ---------- */
+      .js .fade-up:not(.is-visible) { opacity: 0; }
+      .fade-up.is-visible { animation: var(--animate-fade-up); }
+    }
+
+    /* =====================================================================
+       5. DOCS CHROME (только для этой страницы, в проект не переносить)
+       ===================================================================== */
+    @layer components {
+      .ds { @apply min-h-screen; }
+      .ds-topbar { @apply sticky top-0 z-50 border-b border-line-soft bg-paper/90 backdrop-blur; }
+      .ds-topbar__inner { @apply mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 lg:px-8; }
+      .ds-topbar__brand { @apply flex items-center gap-3; }
+      .ds-topbar__brand img { @apply h-[18px] w-auto; }
+      .ds-topbar__badge { @apply whitespace-nowrap rounded-full bg-brand-50 px-2.5 py-0.5 text-caption font-semibold text-brand; }
+      .ds-topbar__meta { @apply hidden text-small text-muted sm:block; }
+
+      .ds-layout { @apply mx-auto grid max-w-[1440px] lg:grid-cols-[240px_1fr]; }
+      .ds-sidebar {
+        @apply sticky top-16 z-40 flex gap-1 overflow-x-auto border-b border-line-soft bg-canvas/95 px-4 py-2 backdrop-blur lg:h-[calc(100vh-4rem)] lg:flex-col lg:overflow-y-auto lg:border-r lg:border-b-0 lg:px-6 lg:py-8;
+        scrollbar-width: thin;
+      }
+      .ds-sidebar__group { @apply mt-4 mb-1 hidden text-caption font-semibold tracking-[1px] text-muted uppercase first:mt-0 lg:block; }
+      .ds-sidebar__link {
+        @apply inline-flex min-h-9 shrink-0 items-center rounded-lg px-3 text-small whitespace-nowrap text-subtle transition-colors lg:min-h-8 lg:px-2.5;
+        @apply hover-fine:bg-line-soft hover-fine:text-ink;
+        &:active { @apply bg-line-soft; }
+      }
+      .ds-sidebar__link.is-active { @apply bg-paper font-semibold text-brand shadow-card; }
+
+      .ds-main { @apply min-w-0 px-4 pb-24 lg:px-12; }
+      .ds-intro { @apply relative isolate overflow-hidden border-b border-line-soft py-16 lg:py-24; }
+      .ds-intro__eyebrow { @apply mb-4 inline-flex items-center gap-2 text-small font-semibold tracking-[1px] text-brand uppercase; }
+      .ds-intro__title { @apply m-0 max-w-3xl text-display font-black text-ink-heading md:text-hero; }
+      .ds-intro__text { @apply mt-6 max-w-2xl text-lead font-light text-subtle; }
+      .ds-intro__actions { @apply mt-8 flex flex-wrap gap-3; }
+
+      .ds-section { @apply scroll-mt-28 border-b border-line-soft py-14 lg:scroll-mt-20; }
+      .ds-section__eyebrow { @apply text-caption font-semibold tracking-[1px] text-brand uppercase; }
+      .ds-section__title { @apply mt-2 mb-3 text-display-sm font-extrabold text-ink-heading; }
+      .ds-section__desc { @apply mb-8 max-w-3xl text-ui text-subtle; }
+      .ds-subtitle { @apply mt-10 mb-4 flex items-center gap-2 text-body-lg font-bold; }
+      .ds-subtitle code { @apply rounded-md bg-line-soft px-1.5 py-0.5 font-mono text-small font-normal text-code; }
+
+      .ds-example { @apply mb-8 overflow-hidden rounded-2xl border border-line-soft bg-paper; }
+      .ds-example__head { @apply flex flex-wrap items-center justify-between gap-2 border-b border-line-soft px-5 py-3; }
+      .ds-example__name { @apply font-mono text-small font-semibold text-ink-soft; }
+      .ds-example__note { @apply text-small text-muted; }
+      .ds-demo { @apply relative p-5 md:p-8; }
+      .ds-demo--canvas { @apply bg-canvas; }
+      .ds-demo--dark { @apply bg-night text-paper; }
+      .ds-demo--sand { @apply bg-sand; }
+      .ds-demo--paper { @apply bg-paper; }
+      .ds-demo--flush { @apply p-0 md:p-0; }
+      .ds-demo__row { @apply flex flex-wrap items-center gap-4; }
+
+      .ds-code { @apply relative border-t border-night-700 bg-[#0f0f10]; }
+      .ds-code__toggle {
+        @apply flex min-h-11 w-full items-center gap-2 px-5 text-left text-small text-[#aaa];
+        &:active { @apply text-paper; }
+      }
+      .ds-code__toggle svg { @apply size-4 transition-transform; }
+      .ds-code[open] .ds-code__toggle svg { @apply rotate-90; }
+      .ds-code__pre { @apply m-0 max-h-[420px] overflow-auto px-5 pb-5 font-mono text-[0.8125rem] leading-relaxed text-[#e6e6e6]; tab-size: 2; }
+      .ds-code__copy {
+        @apply absolute top-1.5 right-2 inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-white/15 px-2.5 text-caption text-[#ddd] transition-colors;
+        @apply hover-fine:bg-white/10;
+        &:active { @apply bg-white/15; }
+      }
+      .ds-code__copy svg { @apply size-3.5; }
+
+      .ds-swatch-grid { @apply grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-5; }
+      .ds-swatch { @apply overflow-hidden rounded-xl border border-line-soft bg-paper; }
+      .ds-swatch__chip { @apply h-20 border-b border-line-soft; }
+      .ds-swatch__body { @apply p-3; }
+      .ds-swatch__name { @apply block text-small font-semibold; }
+      .ds-swatch__token { @apply block font-mono text-caption text-code; }
+      .ds-swatch__hex { @apply block font-mono text-caption text-muted uppercase; }
+
+      .ds-table { @apply w-full border-collapse text-small; }
+      .ds-table th { @apply border-b border-line py-2.5 pr-4 text-left text-caption font-semibold tracking-[1px] text-muted uppercase; }
+      .ds-table td { @apply border-b border-line-soft py-3 pr-4 align-middle; }
+      .ds-table code { @apply font-mono text-caption text-code; }
+      .ds-table-wrap { @apply overflow-x-auto; }
+
+      .ds-type-row { @apply grid items-baseline gap-2 border-b border-line-soft py-5 md:grid-cols-[220px_1fr]; }
+      .ds-type-row__meta { @apply font-mono text-caption text-muted; }
+      .ds-type-row__meta b { @apply block font-sans text-small font-semibold text-ink-soft; }
+      .ds-type-row__sample { @apply min-w-0 truncate text-ink; }
+
+      .ds-space-bar { @apply h-4 rounded-sm bg-brand; }
+      .ds-radius-box { @apply flex size-24 items-center justify-center border-2 border-brand bg-brand-50 text-caption font-mono text-brand; }
+      .ds-shadow-box { @apply flex h-28 items-center justify-center rounded-xl bg-paper text-small text-muted; }
+
+      .ds-callout { @apply my-6 flex gap-3 rounded-xl border border-line-soft bg-canvas p-4 text-ui; }
+      .ds-callout svg { @apply mt-0.5 size-5 shrink-0 text-brand; }
+      .ds-callout--warn { @apply border-sun bg-[#fffbea]; }
+      .ds-callout--warn svg { @apply text-[#b58a00]; }
+
+      .ds-list { @apply my-4 space-y-2 pl-5 text-ui; list-style: disc; }
+      .ds-list code, .ds-intro__text code, .ds-section__desc code, .ds-callout code, .ds-prose code { @apply rounded bg-line-soft px-1 py-px font-mono text-[0.85em] text-code; }
+      .ds-prose { @apply max-w-3xl text-ui leading-relaxed text-ink-soft; }
+      .ds-prose p { @apply my-3; }
+      .ds-prose pre { @apply my-4 overflow-auto rounded-xl bg-[#0f0f10] p-4 font-mono text-[0.8125rem] leading-relaxed text-[#e6e6e6]; }
+      .ds-prose pre code { @apply bg-transparent p-0 text-inherit; }
+      .ds-prose h3 { @apply mt-8 mb-2 text-body-lg font-bold; }
+
+      .ds-state-label { @apply mb-2 block text-caption tracking-[1px] text-muted uppercase; }
+      .ds-footer { @apply py-10 text-small text-muted; }
+    }
+  </style>
+</head>
+<body class="ds">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- ============ DOCS TOPBAR ============ -->
+  <header class="ds-topbar">
+    <div class="ds-topbar__inner">
+      <a class="ds-topbar__brand" href="#top">
+        <img src="https://vivasart.com/img/logod.svg" alt="VIVASART / DESIGN" width="160" height="21">
+        <span class="ds-topbar__badge">Design System v1.0</span>
+      </a>
+      <span class="ds-topbar__meta">Tailwind CSS 4 · BEM · Lucide · для GatsbyJS</span>
+      <a class="btn btn--sm max-sm:hidden" href="https://vivasart.com/" target="_blank" rel="noopener">vivasart.com <i data-lucide="arrow-up-right" class="btn__icon"></i></a>
+    </div>
+  </header>
+
+  <div class="ds-layout" id="top">
+    <!-- ============ SIDEBAR ============ -->
+    <nav class="ds-sidebar" aria-label="Разделы дизайн-системы">
+      <span class="ds-sidebar__group">Основы</span>
+      <a class="ds-sidebar__link" href="#colors">Цвета</a>
+      <a class="ds-sidebar__link" href="#typography">Типографика</a>
+      <a class="ds-sidebar__link" href="#spacing">Отступы</a>
+      <a class="ds-sidebar__link" href="#radii">Радиусы и тени</a>
+      <a class="ds-sidebar__link" href="#grid">Брейкпоинты и сетка</a>
+      <a class="ds-sidebar__link" href="#motion">Анимации</a>
+      <a class="ds-sidebar__link" href="#touch">Hover и тач</a>
+      <span class="ds-sidebar__group">Компоненты</span>
+      <a class="ds-sidebar__link" href="#buttons">Кнопки</a>
+      <a class="ds-sidebar__link" href="#links">Ссылки и эффекты</a>
+      <a class="ds-sidebar__link" href="#tags">Теги</a>
+      <a class="ds-sidebar__link" href="#header">Шапка и меню</a>
+      <a class="ds-sidebar__link" href="#hero">Hero</a>
+      <a class="ds-sidebar__link" href="#section-title">Заголовок секции</a>
+      <a class="ds-sidebar__link" href="#intro">Intro-карточка</a>
+      <a class="ds-sidebar__link" href="#services">Сервисы</a>
+      <a class="ds-sidebar__link" href="#folio">Портфолио</a>
+      <a class="ds-sidebar__link" href="#posts">Блог и Лаборатория</a>
+      <a class="ds-sidebar__link" href="#lists">Списки и цены</a>
+      <a class="ds-sidebar__link" href="#about">Обо мне / Клиенты</a>
+      <a class="ds-sidebar__link" href="#contact">Контакты</a>
+      <a class="ds-sidebar__link" href="#form">Форма</a>
+      <a class="ds-sidebar__link" href="#pagination">Пагинация</a>
+      <a class="ds-sidebar__link" href="#article">Статья</a>
+      <a class="ds-sidebar__link" href="#mockups">Мокапы</a>
+      <a class="ds-sidebar__link" href="#footer">Футер</a>
+      <span class="ds-sidebar__group">Разработка</span>
+      <a class="ds-sidebar__link" href="#gatsby">Gatsby + Tailwind 4</a>
+    </nav>
+
+    <main class="ds-main">
+      <!-- ============ INTRO ============ -->
+      <section class="ds-intro">
+        <span class="watermark" aria-hidden="true">System</span>
+        <span class="ds-intro__eyebrow"><i data-lucide="layers" class="size-4"></i> vivasart.com → GatsbyJS</span>
+        <h1 class="ds-intro__title"><span class="reveal-mask"><span>Дизайн-система</span></span><br><span class="reveal-mask reveal-mask--delay"><span>VIVASART</span></span></h1>
+        <p class="ds-intro__text">Сайт разобран на токены и компоненты. Все стили — семантические BEM-классы, собранные из утилит Tailwind CSS 4 через <code>@apply</code>. Кнопки скруглены до <code>rounded-xl</code>, фирменные hover-анимации сохранены и переписаны так, чтобы не мешать тапам на iOS и Android.</p>
+        <div class="ds-intro__actions">
+          <a class="btn" href="#buttons">Компоненты <i data-lucide="arrow-right" class="btn__icon"></i></a>
+          <a class="btn btn--dark" href="#gatsby">Перенос в Gatsby <i data-lucide="arrow-right" class="btn__icon"></i></a>
+        </div>
+      </section>
+
+      <!-- ============ COLORS ============ -->
+      <section class="ds-section" id="colors">
+        <span class="ds-section__eyebrow">Основы</span>
+        <h2 class="ds-section__title">Цвета</h2>
+        <p class="ds-section__desc">Палитра собрана из <code>style.min.css</code> и инлайн-стилей страниц. В Tailwind 4 каждый токен <code>--color-*</code> автоматически становится утилитой: <code>bg-brand</code>, <code>text-muted</code>, <code>border-line</code> и т.д. Разнобой серых (#222/#333/#404041/#555/#666/#777/#999) сохранён, но получил смысловые имена.</p>
+        <div id="swatches"></div>
+      </section>
+
+      <!-- ============ TYPOGRAPHY ============ -->
+      <section class="ds-section" id="typography">
+        <span class="ds-section__eyebrow">Основы</span>
+        <h2 class="ds-section__title">Типографика</h2>
+        <p class="ds-section__desc">Шрифт — <b>Inter</b> (variable, 100–900), фолбэк — системный стек. Базовый размер текста 18px / 1.625. Начертания: 300 (light — лиды, навигация), 400, 700, 800 (заголовки статей), 900 (hero). Размеры — токены <code>--text-*</code> со встроенным line-height, утилиты <code>text-hero</code>, <code>text-lead</code>…</p>
+        <div id="type-scale"></div>
+        <h3 class="ds-subtitle">Начертания</h3>
+        <div class="ds-demo__row text-title">
+          <span class="font-light">Light 300</span><span class="font-normal">Regular 400</span><span class="font-bold">Bold 700</span><span class="font-extrabold">Extra 800</span><span class="font-black">Black 900</span>
+        </div>
+      </section>
+
+      <!-- ============ SPACING ============ -->
+      <section class="ds-section" id="spacing">
+        <span class="ds-section__eyebrow">Основы</span>
+        <h2 class="ds-section__title">Отступы</h2>
+        <p class="ds-section__desc">Используется стандартная шкала Tailwind (<code>--spacing: 0.25rem</code>). Ниже — значения, которые реально встречаются на сайте, и их эквиваленты. Вертикальный ритм секций: <b>40px</b> на мобильных → <b>90px</b> от 992px (<code>.section</code>).</p>
+        <div class="ds-table-wrap">
+          <table class="ds-table">
+            <thead><tr><th>px</th><th>Утилита</th><th>Где используется</th><th style="width:40%">Визуально</th></tr></thead>
+            <tbody id="spacing-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ RADII & SHADOWS ============ -->
+      <section class="ds-section" id="radii">
+        <span class="ds-section__eyebrow">Основы</span>
+        <h2 class="ds-section__title">Радиусы и тени</h2>
+        <p class="ds-section__desc">Сайт почти «квадратный»: 3px у инпутов и code, 4px у браузер-мокапа, 10px у телефон-мокапа. <b>Новое правило:</b> все кнопки и интерактивные «пилюли» — <code>rounded-xl</code> (12px).</p>
+        <div class="ds-demo__row">
+          <div><div class="ds-radius-box rounded-none">0</div><span class="ds-state-label mt-2">none · карточки</span></div>
+          <div><div class="ds-radius-box rounded-xs">3px</div><span class="ds-state-label mt-2">--radius-xs</span></div>
+          <div><div class="ds-radius-box rounded-sm">4px</div><span class="ds-state-label mt-2">--radius-sm</span></div>
+          <div><div class="ds-radius-box rounded-card">10px</div><span class="ds-state-label mt-2">--radius-card</span></div>
+          <div><div class="ds-radius-box rounded-xl">12px</div><span class="ds-state-label mt-2">rounded-xl · кнопки</span></div>
+          <div><div class="ds-radius-box rounded-full">50%</div><span class="ds-state-label mt-2">full · бейджи</span></div>
+        </div>
+        <h3 class="ds-subtitle">Тени</h3>
+        <div class="grid gap-6 sm:grid-cols-3 bg-canvas p-6 rounded-xl">
+          <div class="ds-shadow-box shadow-card">shadow-card</div>
+          <div class="ds-shadow-box shadow-browser">shadow-browser</div>
+          <div class="ds-shadow-box shadow-focus">shadow-focus</div>
+        </div>
+      </section>
+
+      <!-- ============ GRID ============ -->
+      <section class="ds-section" id="grid">
+        <span class="ds-section__eyebrow">Основы</span>
+        <h2 class="ds-section__title">Брейкпоинты и сетка</h2>
+        <p class="ds-section__desc">Брейкпоинты Tailwind переопределены значениями Bootstrap 4, чтобы раскладки переносились 1:1. Контейнер — <code>.wrap</code>, 1280px (с 1300px), поля 16px. Имя <code>.container</code> не используем: в Tailwind 4 это встроенная утилита, она перебьёт стили компонента (по той же причине <code>.list-item</code> → <code>.entry</code>). Сетку <code>.row / .col-md-6 / offset-md-2</code> заменяем на CSS Grid: <code>grid md:grid-cols-12</code> + <code>md:col-span-6</code>, <code>md:col-start-3</code>.</p>
+        <div class="ds-table-wrap">
+          <table class="ds-table">
+            <thead><tr><th>Префикс</th><th>min-width</th><th>Bootstrap 4</th><th>Применение</th></tr></thead>
+            <tbody>
+              <tr><td><code>—</code></td><td>0</td><td>xs</td><td>Мобильный первый</td></tr>
+              <tr><td><code>sm:</code></td><td>576px (36rem)</td><td>sm</td><td>Hero: подзаголовок в строку</td></tr>
+              <tr><td><code>md:</code></td><td>768px (48rem)</td><td>md</td><td>Десктоп-меню, 2 колонки, offset-md-2</td></tr>
+              <tr><td><code>lg:</code></td><td>992px (62rem)</td><td>lg</td><td>Отступы секций 90px, крупные заголовки</td></tr>
+              <tr><td><code>xl:</code></td><td>1200px (75rem)</td><td>xl</td><td>Сервисы: доп. поле справа</td></tr>
+              <tr><td><code>2xl:</code></td><td>1300px (81.25rem)</td><td>—</td><td>Контейнер 1280px</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="ds-subtitle">12-колоночная сетка</h3>
+        <div class="grid grid-cols-12 gap-2">
+          <div class="col-span-12 rounded-md bg-brand-50 p-2 text-center text-caption text-brand md:col-span-2">offset-md-2</div>
+          <div class="col-span-12 rounded-md bg-brand p-2 text-center text-caption text-paper md:col-span-5">md:col-span-5</div>
+          <div class="col-span-12 rounded-md bg-brand p-2 text-center text-caption text-paper md:col-span-5">md:col-span-5</div>
+        </div>
+      </section>
+
+      <!-- ============ MOTION ============ -->
+      <section class="ds-section" id="motion">
+        <span class="ds-section__eyebrow">Основы</span>
+        <h2 class="ds-section__title">Анимации</h2>
+        <p class="ds-section__desc">На сайте стоит <code>* { transition: .5s }</code> — это анимирует вообще всё (включая layout) и даёт «тормоза» на мобильных. В системе переходы заданы точечно, только для нужных свойств (<code>background-position</code>, <code>scale</code>, <code>opacity</code>, <code>color</code>). AOS заменён лёгким <code>.fade-up</code> на IntersectionObserver. Все анимации отключаются при <code>prefers-reduced-motion</code>.</p>
+        <div class="ds-table-wrap">
+          <table class="ds-table">
+            <thead><tr><th>Токен</th><th>Значение</th><th>Где</th></tr></thead>
+            <tbody>
+              <tr><td><code>--dur-fast</code></td><td>200ms</td><td>Заливка кнопки, фокус инпута</td></tr>
+              <tr><td><code>--dur-base</code></td><td>300ms</td><td>Цвет ссылок, оверлей портфолио</td></tr>
+              <tr><td><code>--dur-slow</code></td><td>500ms</td><td>«Шторка» .wipe, подчёркивания</td></tr>
+              <tr><td><code>--dur-drift</code></td><td>2s</td><td>Дрейф стрелки в кнопке (как на сайте)</td></tr>
+              <tr><td><code>--ease-swing</code></td><td>cubic-bezier(.175,.885,.32,1.275)</td><td>Мобильное меню <code>animate-swing-in</code></td></tr>
+              <tr><td><code>--ease-mask</code></td><td>cubic-bezier(.17,.67,.83,.67)</td><td>Жёлтая маска заголовков <code>.reveal-mask</code></td></tr>
+              <tr><td><code>--animate-pulse-ring</code></td><td>1.5s infinite</td><td>Статус «онлайн» в контактах</td></tr>
+              <tr><td><code>--animate-fade-up</code></td><td>1s</td><td>Появление блоков при скролле (замена AOS)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ds-example mt-8">
+          <div class="ds-example__head"><span class="ds-example__name">.reveal-mask</span><span class="ds-example__note">Жёлтая «шторка» поверх заголовка при загрузке (.fo-mask)</span></div>
+          <div class="ds-demo" data-snippet>
+<h2 class="hero__title">
+  <span class="reveal-mask"><span>Разработка сайтов</span></span>
+</h2>
+<p class="hero__subtitle">
+  <span class="reveal-mask reveal-mask--delay"><span>Веб Дизайнер, программист</span></span>
+</p>
+          </div>
+          <div class="ds-demo pt-0"><button class="btn btn--sm btn--dark" type="button" data-replay>Повторить <i data-lucide="rotate-ccw" class="btn__icon"></i></button></div>
+        </div>
+      </section>
+
+      <!-- ============ TOUCH ============ -->
+      <section class="ds-section" id="touch">
+        <span class="ds-section__eyebrow">Основы</span>
+        <h2 class="ds-section__title">Hover-анимации и тач-устройства</h2>
+        <p class="ds-section__desc">Почему сейчас на iOS/Android «блокируются» тапы: Safari эмулирует <code>:hover</code> на первом тапе. Если hover меняет видимость (оверлей портфолио с <code>opacity</code>), контент или раскладку (<code>margin</code>, <code>padding</code>), первый тап только «наводит», и нужен второй. Плюс <code>* {transition:.5s}</code> и абсолютные слои поверх ссылок перехватывают касания.</p>
+        <div class="grid gap-4 md:grid-cols-2">
+          <div class="ds-callout"><i data-lucide="mouse-pointer-2"></i><div><b>1. Hover только для мыши.</b> Все hover-эффекты обёрнуты в <code>@media (hover: hover) and (pointer: fine)</code>. Для <code>@apply</code> — кастомный вариант <code>hover-fine:</code>. (Встроенный <code>hover:</code> в v4 тоже под <code>@media (hover:hover)</code>, но <code>pointer: fine</code> надёжнее отсекает Android-гибриды и стилусы.)</div></div>
+          <div class="ds-callout"><i data-lucide="hand"></i><div><b>2. Отклик на тап — <code>:active</code>.</b> Кнопка мгновенно заливается и чуть «вдавливается» (<code>scale(.98)</code>) без задержки, после отпускания возвращается. Для iOS на странице есть пустой <code>touchstart</code>-слушатель — иначе Safari не включает <code>:active</code>.</div></div>
+          <div class="ds-callout"><i data-lucide="keyboard"></i><div><b>3. Клавиатура — <code>:focus-visible</code>.</b> Повторяет hover-состояние + видимое кольцо фокуса <code>shadow-focus</code>. Карточки раскрывают оверлей при фокусе.</div></div>
+          <div class="ds-callout"><i data-lucide="layers-2"></i><div><b>4. Декор не ловит касания.</b> Все псевдоэлементы и оверлеи — <code>pointer-events-none</code>. Кликабельна вся карточка через <code>a::after { inset:0 }</code>, а не через слой поверх ссылки.</div></div>
+          <div class="ds-callout"><i data-lucide="eye"></i><div><b>5. Нет контента «только по hover».</b> Подпись проекта в портфолио на тач-экранах видна всегда (градиент внизу), на десктопе — появляется по наведению, как сейчас.</div></div>
+          <div class="ds-callout"><i data-lucide="zap"></i><div><b>6. Быстрые тапы.</b> <code>touch-action: manipulation</code> на всех интерактивных элементах (нет 300ms-задержки и zoom по двойному тапу), <code>-webkit-tap-highlight-color: transparent</code>, анимируются только <code>transform/opacity/background-position</code>, без layout-свойств. Тач-цели ≥ 44×44px (<code>min-h-11</code>).</div></div>
+        </div>
+        <div class="ds-prose mt-6">
+<pre><code>/* Кастомные варианты (global.css) */
+@custom-variant hover-fine {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { @slot; }
+  }
+}
+@custom-variant touch (@media (hover: none), (pointer: coarse));
+
+/* Использование */
+.nav-link { @apply transition-colors hover-fine:text-brand active:text-brand; }
+
+/* Hover родителя → псевдоэлемент ребёнка: обычный CSS в media */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover .btn__icon { translate: 10px 0; }
+}
+.btn:active { background-position: 0 0; color: var(--btn-fg-active); transform: scale(.98); }
+
+// iOS: включить :active
+document.addEventListener('touchstart', () =&gt; {}, { passive: true });</code></pre>
+        </div>
+      </section>
+
+      <!-- ============ BUTTONS ============ -->
+      <section class="ds-section" id="buttons">
+        <span class="ds-section__eyebrow">Компоненты</span>
+        <h2 class="ds-section__title">Кнопки <code class="text-small font-normal">.btn</code></h2>
+        <p class="ds-section__desc">Фирменная кнопка: красная обводка 2px, при наведении фон заливается слева направо, а стрелка медленно «уплывает» вправо. Изменения: <code>rounded-xl</code>, стрелка ⟶ заменена иконкой Lucide <code>arrow-right</code>, добавлены состояния <code>:active</code>, <code>:focus-visible</code>, <code>disabled</code>, <code>is-loading</code>. Цвета варианта задаются переменными <code>--btn-fg / --btn-fill / --btn-border</code>.</p>
+
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.btn · .btn--solid · .btn--dark</span><span class="ds-example__note">Наведите мышью или нажмите на телефоне</span></div>
+          <div class="ds-demo" data-snippet>
+<div class="ds-demo__row">
+  <a href="#" class="btn">Все работы <i data-lucide="arrow-right" class="btn__icon"></i></a>
+  <a href="#" class="btn btn--solid">Обсудить проект <i data-lucide="arrow-right" class="btn__icon"></i></a>
+  <a href="#" class="btn btn--dark">Связаться <i data-lucide="arrow-right" class="btn__icon"></i></a>
+  <button type="button" class="btn">Без иконки</button>
+</div>
+          </div>
+        </div>
+
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.btn--light</span><span class="ds-example__note">Для тёмных секций (портфолио, футер)</span></div>
+          <div class="ds-demo ds-demo--dark" data-snippet>
+<div class="ds-demo__row">
+  <a href="#" class="btn btn--light">Все работы <i data-lucide="arrow-right" class="btn__icon"></i></a>
+  <a href="#" class="btn">Красная на тёмном <i data-lucide="arrow-right" class="btn__icon"></i></a>
+</div>
+          </div>
+        </div>
+
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">Размеры и состояния</span><span class="ds-example__note">--sm (в заголовке секции), --block, --icon, disabled, loading</span></div>
+          <div class="ds-demo" data-snippet>
+<div class="ds-demo__row">
+  <a href="#" class="btn btn--sm">Маленькая <i data-lucide="arrow-right" class="btn__icon"></i></a>
+  <button type="button" class="btn btn--icon" aria-label="Далее"><i data-lucide="arrow-right" class="btn__icon"></i></button>
+  <button type="button" class="btn" disabled>Disabled</button>
+  <button type="button" class="btn btn--solid is-loading" aria-busy="true">Отправка <i data-lucide="loader-circle" class="btn__icon"></i></button>
+</div>
+<div class="mt-4 max-w-sm">
+  <button type="submit" class="btn btn--block">Отправить сообщение <i data-lucide="send" class="btn__icon"></i></button>
+</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LINKS ============ -->
+      <section class="ds-section" id="links">
+        <span class="ds-section__eyebrow">Компоненты</span>
+        <h2 class="ds-section__title">Ссылки и hover-эффекты</h2>
+        <p class="ds-section__desc">Три фирменных эффекта сайта: подчёркивание, растущее слева (<code>.link_animated</code> → <code>.link-anim</code>), белая «шторка» фона (<code>.wlh</code> → <code>.wipe</code>) и текстовая ссылка в статьях (<code>.link</code>). Эффекты анимируют <code>scale</code>, а не <code>right/margin</code> — это GPU и без перерасчёта layout.</p>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.link · .link-anim · .section__more</span></div>
+          <div class="ds-demo" data-snippet>
+<p>Текст со <a href="#" class="link">ссылкой в статье</a>, <a href="#" class="link-anim">анимированной ссылкой</a>, <a href="#" class="link-anim link-anim--brand">красным подчёркиванием</a> и <a href="#" class="section__more">Все заметки</a>.</p>
+          </div>
+        </div>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.wipe</span><span class="ds-example__note">Белая шторка на фоне #f8f8f8 — карточки сервисов, блога, лаборатории</span></div>
+          <div class="ds-demo ds-demo--canvas" data-snippet>
+<div class="wipe max-w-md p-6">
+  <p class="m-0 text-title font-bold">Наведите на блок</p>
+  <p class="m-0 text-graphite">Фон «заезжает» слева направо за 500ms.</p>
+</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAGS ============ -->
+      <section class="ds-section" id="tags">
+        <span class="ds-section__eyebrow">Компоненты</span>
+        <h2 class="ds-section__title">Теги</h2>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.tag · .tag--brand · .tag-list</span></div>
+          <div class="ds-demo" data-snippet>
+<p class="tag-list">
+  <span class="tag">AI</span>
+  <span class="tag">Кейс</span>
+  <a href="#" class="tag tag--brand">Дизайн</a>
+</p>
+          </div>
+        </div>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.tag-cloud</span><span class="ds-example__note">Категории «Лаборатории» на песочном фоне</span></div>
+          <div class="ds-demo ds-demo--sand" data-snippet>
+<nav class="tag-cloud" aria-label="Категории">
+  <a href="#" class="tag-cloud__link">CSS</a>
+  <a href="#" class="tag-cloud__link">Docker</a>
+  <a href="#" class="tag-cloud__link tag-cloud__link--active" aria-current="page">Laravel</a>
+  <a href="#" class="tag-cloud__link">PostgreSQL</a>
+  <a href="#" class="tag-cloud__link">ReactJS</a>
+  <a href="#" class="tag-cloud__link">Ubuntu Server</a>
+  <a href="#" class="tag-cloud__link">Vue JS</a>
+</nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HEADER ============ -->
+      <section class="ds-section" id="header">
+        <span class="ds-section__eyebrow">Компоненты</span>
+        <h2 class="ds-section__title">Шапка и мобильное меню</h2>
+        <p class="ds-section__desc">Десктоп: логотип, ссылки 18px light, переключатель языков с наклонными разделителями. Мобильный (&lt; 768px): кнопка-бургер (Lucide <code>menu</code>/<code>x</code>) с <code>aria-expanded</code>, тёмная панель с анимацией <code>swing-in</code>. Сузьте окно, чтобы увидеть бургер.</p>
+        <div class="ds-example relative z-20 overflow-visible">
+          <div class="ds-example__head"><span class="ds-example__name">.site-header · .nav-link · .lang-switch · .mobile-nav</span></div>
+          <div class="ds-demo ds-demo--flush ds-demo--canvas min-h-[120px]" data-snippet>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a href="/" class="site-header__logo"><img src="https://vivasart.com/img/logod.svg" alt="Mark Vi Design" width="160" height="21"></a>
+    <nav class="site-header__nav" aria-label="Основное меню">
+      <a href="/" class="nav-link nav-link--active" aria-current="page">Главная</a>
+      <a href="/folio" class="nav-link">Работы</a>
+      <a href="/about" class="nav-link">Обо мне</a>
+      <a href="/contact" class="nav-link">Контакты</a>
+      <span class="lang-switch">
+        <a href="/" class="lang-switch__link lang-switch__link--active" lang="ru">RU</a>
+        <a href="/es" class="lang-switch__link" lang="es">ES</a>
+        <a href="/en" class="lang-switch__link" lang="en">EN</a>
+      </span>
+    </nav>
+    <button type="button" class="site-header__toggle" aria-label="Меню" aria-expanded="false" aria-controls="mobile-nav" data-nav-toggle>
+      <i data-lucide="menu" class="size-6"></i>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильное меню">
+    <a href="/" class="mobile-nav__link">Главная <i data-lucide="chevron-right"></i></a>
+    <a href="/folio" class="mobile-nav__link">Работы <i data-lucide="chevron-right"></i></a>
+    <a href="/about" class="mobile-nav__link">Обо мне <i data-lucide="chevron-right"></i></a>
+    <a href="/contact" class="mobile-nav__link">Контакты <i data-lucide="chevron-right"></i></a>
+    <div class="mobile-nav__footer">
+      <span class="lang-switch">
+        <a href="/" class="lang-switch__link" lang="ru">RU</a>
+        <a href="/es" class="lang-switch__link" lang="es">ES</a>
+        <a href="/en" class="lang-switch__link" lang="en">EN</a>
+      </span>
+      <a href="mailto:hello@example.com" class="inline-flex min-h-11 items-center gap-2"><i data-lucide="mail" class="size-4"></i> hello@example.com</a>
+    </div>
+  </nav>
+</header>
+          </div>
+        </div>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.side-link</span><span class="ds-example__note">Вертикальные email/телефон по краям экрана (fixed, от md). В демо — static.</span></div>
+          <div class="ds-demo ds-demo--canvas" data-snippet>
+<a href="mailto:hello@example.com" class="side-link !static !inline-flex !rotate-0">hello@example.com</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HERO ============ -->
+      <section class="ds-section" id="hero">
+        <span class="ds-section__eyebrow">Компоненты</span>
+        <h2 class="ds-section__title">Hero</h2>
+        <p class="ds-section__desc">Главный экран: заголовок 40→62px / 900, акцентная строка, подзаголовок 24px light, навигация по услугам с номерами и красным подчёркиванием. Фоновое слово «DESIGN» — компонент <code>.watermark</code> (текст вместо SVG, легче и масштабируется).</p>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.hero</span></div>
+          <div class="ds-demo ds-demo--flush ds-demo--canvas" data-snippet>
+<section class="hero">
+  <span class="watermark" aria-hidden="true">Design</span>
+  <div class="wrap">
+    <h1 class="hero__title">
+      <span class="reveal-mask"><span>Разработка сайтов <i class="hero__accent">в Испании и Швеции</i></span></span>
+    </h1>
+    <h2 class="hero__subtitle"><span class="reveal-mask reveal-mask--delay"><span>Веб Дизайнер, программист,<br>Digital Marketing Expert</span></span></h2>
+    <p class="hero__caption">— CTO at Zaltsman Media —</p>
+    <nav class="hero__nav" aria-label="Услуги">
+      <a href="/services" class="hero__link"><small class="hero__index">01</small> Разработка сайтов</a>
+      <a href="/ai-integration" class="hero__link"><small class="hero__index">02</small> Интеграция AI / ML</a>
+      <a href="/ecommerce" class="hero__link"><small class="hero__index">03</small> Интернет магазины</a>
+      <a href="/crm-portals" class="hero__link"><small class="hero__index">04</small> CRM / Порталы</a>
+    </nav>
+  </div>
+</section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SECTION TITLE ============ -->
+      <section class="ds-section" id="section-title">
+        <span class="ds-section__eyebrow">Компоненты</span>
+        <h2 class="ds-section__title">Заголовок секции и лид</h2>
+        <p class="ds-section__desc"><code>.section__title</code> — 26→42px с тонкой линией слева, уходящей за край контейнера. <code>.lead</code> — 22px light серый, max 700px. Секции: <code>.section</code>, модификаторы <code>--dark</code>, <code>--sand</code>, <code>--paper</code>.</p>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.section · .section__head · .section__title · .lead</span></div>
+          <div class="ds-demo ds-demo--flush ds-demo--sand overflow-hidden" data-snippet>
+<section class="section section--sand">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="section__title">Лаборатория</h2>
+      <a href="/lab" class="section__more">Все заметки</a>
+    </div>
+    <p class="lead">Заметки и уроки, тут я делюсь опытом с начинающими разработчиками</p>
+  </div>
+</section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ INTRO ============ -->
+      <section class="ds-section" id="intro">
+        <span class="ds-section__eyebrow">Компоненты</span>
+        <h2 class="ds-section__title">Intro-карточка</h2>
+        <p class="ds-section__desc">Белая карточка, наезжающая на фото (−60px от 992px). Блок «Привет!» с главной.</p>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.intro</span></div>
+          <div class="ds-demo ds-demo--canvas" data-snippet>
+<div class="intro">
+  <div class="intro__card">
+    <p class="intro__title">Привет!<br><small>Меня зовут Марк</small></p>
+    <p class="mt-10">Вот уже более 15ти лет я создаю классные сайты и корпоративный стиль.</p>
+    <p>Живу в красивейшем городе мира — Барселоне, работаю с клиентами по всему миру.</p>
+  </div>
+  <figure class="intro__photo">
+    <img src="https://vivasart.com/img/mark_vi.webp" alt="Mark Vi — дизайнер" width="465" height="736" loading="lazy">
+  </figure>
+</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SERVICES ============ -->
+      <section class="ds-section" id="services">
+        <span class="ds-section__eyebrow">Компоненты</span>
+        <h2 class="ds-section__title">Карточка сервиса</h2>
+        <p class="ds-section__desc">Иконки сайта заменены на Lucide (stroke 1.5, красные). Hover: белая шторка <code>.wipe</code> + удлинение подчёркивания заголовка. На тач-экранах эффект не включается, карточка остаётся статичной.</p>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.service-grid · .service-card</span></div>
+          <div class="ds-demo ds-demo--canvas" data-snippet>
+<div class="service-grid">
+  <article class="service-card wipe">
+    <h3 class="service-card__title"><i data-lucide="app-window" class="service-card__icon"></i><span class="service-card__label">Веб приложения</span></h3>
+    <p class="service-card__text">Разрабатываю веб приложения, индивидуальные CRM системы, проектирую базы данных, разрабатываю комплексные API</p>
+  </article>
+  <article class="service-card wipe">
+    <h3 class="service-card__title"><i data-lucide="brain-circuit" class="service-card__icon"></i><span class="service-card__label">AI / ML Решения</span></h3>
+    <p class="service-card__text">Интегрирую ИИ и машинное обучение: автоматический перевод, защита от спама, классификация данных</p>
+  </article>
+  <article class="service-card wipe">
+    <h3 class="service-card__title"><i data-lucide="pen-tool" class="service-card__icon"></i><span class="service-card__label">Веб дизайн</span></h3>
+    <p class="service-card__text">Создаю сочный дизайн, способный продавать вашу продукцию, показывая её лучшие стороны</p>
+  </article>
+  <article class="service-card wipe">
+    <h3 class="service-card__title"><i data-lucide="gauge" class="service-card__icon"></i><span class="service-card__label">Оптимизация</span></h3>
+    <p class="service-card__text">Учитываю самые последние рекомендации Google. Сайты готовы для продвижения с момента запуска</p>
+  </article>
+</div>
+          </div>
+        </div>
+        <p class="ds-section__desc">Соответствие иконок: mobile.svg → <code>app-window</code>, shield.svg → <code>brain-circuit</code>, tools.svg → <code>pen-tool</code>, browser.svg → <code>monitor-smartphone</code>, speedometer.svg → <code>gauge</code>, tools-2.svg → <code>messages-square</code>, menu.svg → <code>menu</code>, more.svg → <code>arrow-right</code>, arrow-up.svg → <code>arrow-up-right</code>, edit.svg → <code>pencil</code>.</p>
+      </section>
+
+      <!-- ============ FOLIO ============ -->
+      <section class="ds-section" id="folio">
+        <span class="ds-section__eyebrow">Компоненты</span>
+        <h2 class="ds-section__title">Портфолио</h2>
+        <p class="ds-section__desc">Главная проблема тапа на сайте: подпись проекта появлялась только по hover (<code>opacity:0 → 1</code>), поэтому iOS требовал два тапа. Теперь: на тач-экранах подпись видна всегда на градиенте, на десктопе — тёмный оверлей по наведению/фокусу, как раньше. Оверлей — <code>pointer-events-none</code>, тап всегда попадает в ссылку. На мобильных сетка — горизонтальный скролл со snap.</p>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.folio-grid · .folio-card</span><span class="ds-example__note">Секция «Портфолио» на главной</span></div>
+          <div class="ds-demo ds-demo--dark" data-snippet>
+<div class="folio-grid">
+  <a href="/folio/restoran" class="folio-card">
+    <figure class="folio-card__media">
+      <img src="https://vivasart.com/uploads/images/cover/_cover/restaurant.webp" alt="" width="1200" height="700" loading="lazy">
+    </figure>
+    <span class="folio-card__overlay">
+      <i data-lucide="arrow-up-right" class="folio-card__arrow"></i>
+      <span class="folio-card__title">Приложение для управления рестораном</span>
+      <span class="folio-card__year">2026</span>
+    </span>
+  </a>
+  <a href="/folio/la-ol" class="folio-card">
+    <figure class="folio-card__media">
+      <img src="https://vivasart.com/uploads/images/cover/_cover/laol_cover.webp" alt="" width="1200" height="700" loading="lazy">
+    </figure>
+    <span class="folio-card__overlay">
+      <i data-lucide="arrow-up-right" class="folio-card__arrow"></i>
+      <span class="folio-card__title">Редизайн немецкого маркетплейса LA-OL</span>
+      <span class="folio-card__year">2026</span>
+    </span>
+  </a>
+</div>
+          </div>
+        </div>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.folio-tile</span><span class="ds-example__note">Страница /folio: вертикальная подпись, картинка «отъезжает» (scale .9)</span></div>
+          <div class="ds-demo" data-snippet>
+<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  <a href="/folio/gg" class="folio-tile">
+    <span class="folio-tile__media"><img src="https://vivasart.com/uploads/images/cover/_cover/gg_cover.webp" alt="" width="1200" height="700" loading="lazy"></span>
+    <h2 class="folio-tile__title">Разработка сайта недвижимости</h2>
+  </a>
+  <a href="/folio/coachcrm" class="folio-tile lg:pt-10">
+    <span class="folio-tile__media"><img src="https://vivasart.com/uploads/images/cover/_cover/crm_coach.jpg" alt="" width="1200" height="700" loading="lazy"></span>
+    <h2 class="folio-tile__title">CoachCRM</h2>
+  </a>
+  <a href="/folio/spain-costas" class="folio-tile">
+    <span class="folio-tile__media"><img src="https://vivasart.com/uploads/images/cover/_th/spain_costas.webp" alt="" width="400" height="233" loading="lazy"></span>
+    <h2 class="folio-tile__title">Spain Costas V2</h2>
+  </a>
+</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ POSTS ============ -->
+      <section class="ds-section" id="posts">
+        <span class="ds-section__eyebrow">Компоненты</span>
+        <h2 class="ds-section__title">Блог и Лаборатория</h2>
+        <p class="ds-section__desc">Вся карточка кликабельна через растянутый <code>::after</code> ссылки заголовка — без вложенных ссылок и без перекрывающих слоёв.</p>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.post-list · .post-item</span><span class="ds-example__note">Блог на главной</span></div>
+          <div class="ds-demo ds-demo--canvas" data-snippet>
+<div class="post-list">
+  <article class="post-item wipe">
+    <h3 class="post-item__title"><a href="/blog/ai-crm" class="post-item__link">Кейс: Как мы встроили искусственный интеллект в CRM</a></h3>
+    <p class="tag-list"><span class="tag">AI</span><span class="tag">Кейс</span></p>
+  </article>
+  <article class="post-item wipe">
+    <h3 class="post-item__title"><a href="/blog/bad-design" class="post-item__link">Плохой дизайн — это дорого</a></h3>
+    <p class="tag-list"><span class="tag">Дизайн</span></p>
+  </article>
+</div>
+          </div>
+        </div>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.lab-grid · .lab-card</span><span class="ds-example__note">«Лаборатория» на главной</span></div>
+          <div class="ds-demo ds-demo--sand" data-snippet>
+<div class="lab-grid">
+  <article class="lab-card wipe">
+    <p class="lab-card__tags"><span>ReactJS</span></p>
+    <h3 class="lab-card__title"><a href="/lab/jotai" class="lab-card__link">Jotai: новый быстрый стор для React</a></h3>
+  </article>
+  <article class="lab-card wipe">
+    <p class="lab-card__tags"><span>Docker</span><span>Python</span></p>
+    <h3 class="lab-card__title"><a href="/lab/python-docker" class="lab-card__link">Как развернуть Python приложение в Docker</a></h3>
+  </article>
+  <article class="lab-card wipe">
+    <p class="lab-card__tags"><span>php</span></p>
+    <h3 class="lab-card__title"><a href="/lab/php-86" class="lab-card__link">Вышел PHP 8.6, что нового?</a></h3>
+  </article>
+</div>
+          </div>
+        </div>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.entry</span><span class="ds-example__note">Списки /blog и /lab, стрелка сдвигается влево</span></div>
+          <div class="ds-demo" data-snippet>
+<div>
+  <article class="entry">
+    <a href="/blog/ai-era" class="entry__link">
+      <div>
+        <h3 class="entry__title">Что значит быть программистом в эпоху ИИ?</h3>
+        <p class="tag-list"><span class="tag">ИИ</span></p>
+      </div>
+      <i data-lucide="arrow-right" class="entry__arrow"></i>
+    </a>
+  </article>
+  <article class="entry">
+    <a href="/blog/seo" class="entry__link">
+      <div>
+        <h3 class="entry__title">Почему стоит забыть про «Волшебное» SEO</h3>
+        <p class="tag-list"><span class="tag">SEO</span><span class="tag">Работа</span></p>
+      </div>
+      <i data-lucide="arrow-right" class="entry__arrow"></i>
+    </a>
+  </article>
+</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LISTS & PRICES ============ -->
+      <section class="ds-section" id="lists">
+        <span class="ds-section__eyebrow">Компоненты</span>
+        <h2 class="ds-section__title">Списки и цены</h2>
+        <div class="grid gap-8 lg:grid-cols-2">
+          <div class="ds-example">
+            <div class="ds-example__head"><span class="ds-example__name">.dash-list</span><span class="ds-example__note">«Мои скиллы»: тире краснеет → жёлтое</span></div>
+            <div class="ds-demo" data-snippet>
+<h3 class="price-list__title">Чем я занимаюсь</h3>
+<ul class="dash-list">
+  <li class="dash-list__item">Фулстек разработка</li>
+  <li class="dash-list__item">e-commerce</li>
+  <li class="dash-list__item">Дизайн UI/UX</li>
+  <li class="dash-list__item">Разработка CRM систем</li>
+</ul>
+            </div>
+          </div>
+          <div class="ds-example">
+            <div class="ds-example__head"><span class="ds-example__name">.price-list · .price-row</span></div>
+            <div class="ds-demo" data-snippet>
+<div class="price-list">
+  <h3 class="price-list__title">Консалтинг</h3>
+  <p class="price-row">Аудит сайта <span class="price-row__value">от 500€</span></p>
+  <p class="price-row">Прототипирование <span class="price-row__value">от 1000€</span></p>
+  <p class="price-row">Консультация <span class="price-row__value">от 100€ <small>/час</small></span></p>
+</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT / CLIENTS ============ -->
+      <section class="ds-section" id="about">
+        <span class="ds-section__eyebrow">Компоненты</span>
+        <h2 class="ds-section__title">Обо мне / Клиенты</h2>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.timeline · .divider-v</span><span class="ds-example__note">Опыт работы на /about</span></div>
+          <div class="ds-demo" data-snippet>
+<ul class="timeline">
+  <li class="timeline__break">Настоящее</li>
+  <li class="timeline__item"><span class="timeline__period">с 2016г.</span> CTO в Zaltsman Media <small class="timeline__place">Франкфурт / Стокгольм / Барселона</small></li>
+  <li class="timeline__break">Прошлое</li>
+  <li class="timeline__item"><span class="timeline__period">2011 — 2014гг.</span> Team Lead в MF-Studio <small class="timeline__place">г. Москва</small></li>
+</ul>
+<span class="divider-v !h-[120px]"></span>
+          </div>
+        </div>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.logo-wall</span><span class="ds-example__note">Логотипы клиентов (mix-blend-multiply)</span></div>
+          <div class="ds-demo ds-demo--paper" data-snippet>
+<div class="logo-wall">
+  <img src="https://vivasart.com/img/clients/clienl01.gif" alt="Ростех" width="104" height="65" loading="lazy">
+  <img src="https://vivasart.com/img/clients/clienl02.gif" alt="РЖД" width="104" height="65" loading="lazy">
+  <img src="https://vivasart.com/img/clients/clienl03.gif" alt="GE" width="104" height="65" loading="lazy">
+  <img src="https://vivasart.com/img/clients/clienl04.gif" alt="Schmitz" width="104" height="65" loading="lazy">
+</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="ds-section" id="contact">
+        <span class="ds-section__eyebrow">Компоненты</span>
+        <h2 class="ds-section__title">Контакты</h2>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.contact-card · .status-dot</span><span class="ds-example__note">Пульсирующая точка — «сейчас здесь»</span></div>
+          <div class="ds-demo" data-snippet>
+<div class="contact-list">
+  <div class="contact-card">
+    <span class="status-dot" aria-label="Сейчас в Испании"></span>
+    <h2 class="contact-card__country"><span class="contact-card__flag" aria-hidden="true">🇪🇸</span> Испания</h2>
+    <a class="contact-card__phone" href="tel:+34722677726"><i data-lucide="phone" class="size-5 text-brand"></i><small>+34</small> 722 677 726</a><br>
+    <a class="contact-card__mail" href="mailto:hello@example.com"><i data-lucide="mail" class="size-4"></i> hello@example.com</a>
+  </div>
+  <div class="contact-card">
+    <h2 class="contact-card__country"><span class="contact-card__flag" aria-hidden="true">🇸🇪</span> Швеция</h2>
+    <a class="contact-card__phone" href="tel:+46764315715"><i data-lucide="phone" class="size-5 text-brand"></i><small>+46</small> 764 315 715</a><br>
+    <a class="contact-card__mail" href="mailto:hello@example.com"><i data-lucide="mail" class="size-4"></i> hello@example.com</a>
+  </div>
+</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FORM ============ -->
+      <section class="ds-section" id="form">
+        <span class="ds-section__eyebrow">Компоненты</span>
+        <h2 class="ds-section__title">Форма</h2>
+        <p class="ds-section__desc">Белые поля на сером фоне, label внутри поля сверху, крупный ввод 22px, синее кольцо фокуса. Добавлены состояния ошибки, подсказки, сообщения об успехе и корректные <code>type</code>/<code>autocomplete</code> (на телефоне открывается нужная клавиатура).</p>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.form · .field · .field--error · .form__message</span></div>
+          <div class="ds-demo ds-demo--flush" data-snippet>
+<section class="form-section px-4">
+  <form class="form" action="#" novalidate>
+    <h3 class="form__title">Написать сообщение</h3>
+    <div class="form__grid">
+      <div class="field">
+        <label class="field__label" for="f-name">Ваше имя</label>
+        <input class="field__input" id="f-name" name="name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label class="field__label" for="f-phone">Номер телефона</label>
+        <input class="field__input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel">
+      </div>
+      <div class="field field--error">
+        <label class="field__label" for="f-email">e-mail</label>
+        <input class="field__input" id="f-email" name="email" type="email" autocomplete="email" value="mark@" aria-invalid="true" aria-describedby="f-email-hint">
+        <small class="field__hint" id="f-email-hint">Проверьте адрес почты</small>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field__label" for="f-message">Сообщение</label>
+      <textarea class="field__input" id="f-message" name="message" rows="5"></textarea>
+    </div>
+    <p class="form__message form__message--success" role="status"><i data-lucide="circle-check" class="size-5"></i> Спасибо! Я отвечу в течение дня.</p>
+    <button type="submit" class="btn">Отправить сообщение <i data-lucide="send" class="btn__icon"></i></button>
+  </form>
+</section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PAGINATION ============ -->
+      <section class="ds-section" id="pagination">
+        <span class="ds-section__eyebrow">Компоненты</span>
+        <h2 class="ds-section__title">Пагинация и хлебные крошки</h2>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.pagination</span><span class="ds-example__note">Тач-цели 44×44, текущая страница — rounded-xl</span></div>
+          <div class="ds-demo" data-snippet>
+<nav class="pagination" aria-label="Страницы">
+  <a href="/blog" class="pagination__item pagination__item--edge"><i data-lucide="arrow-left" class="size-4"></i> В начало</a>
+  <span class="pagination__item pagination__item--current" aria-current="page">1</span>
+  <a href="/blog/p2" class="pagination__item">2</a>
+  <a href="/blog/p3" class="pagination__item">3</a>
+  <a href="/blog/p3" class="pagination__item pagination__item--edge">В конец <i data-lucide="arrow-right" class="size-4"></i></a>
+</nav>
+          </div>
+        </div>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.breadcrumbs</span><span class="ds-example__note">Новый компонент (на сайте нет) — полезен для SEO в Gatsby</span></div>
+          <div class="ds-demo" data-snippet>
+<nav class="breadcrumbs" aria-label="Хлебные крошки">
+  <a href="/" class="breadcrumbs__link">Главная</a>
+  <i data-lucide="chevron-right" class="breadcrumbs__sep"></i>
+  <a href="/blog" class="breadcrumbs__link">Блог</a>
+  <i data-lucide="chevron-right" class="breadcrumbs__sep"></i>
+  <span class="breadcrumbs__current" aria-current="page">Плохой дизайн — это дорого</span>
+</nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ARTICLE ============ -->
+      <section class="ds-section" id="article">
+        <span class="ds-section__eyebrow">Компоненты</span>
+        <h2 class="ds-section__title">Статья <code class="text-small font-normal">.article</code></h2>
+        <p class="ds-section__desc">Типографика страниц блога/лаборатории (<code>.node</code>): колонка 800px, текст 20px, заголовки 800. Стили контента задаются через <code>:where()</code>, поэтому в Gatsby можно рендерить markdown/HTML из CMS без классов на каждом теге.</p>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.article · .blockquote</span></div>
+          <div class="ds-demo ds-demo--flush" data-snippet>
+<article class="article">
+  <header class="article__tags"><span class="tag">Дизайн</span><a href="#" class="tag tag--brand">UI/UX</a></header>
+  <h1 class="article__title">Плохой дизайн — это дорого</h1>
+  <p>Если вы думаете, что хороший дизайн — это дорого, вы правы. Но задумывались ли вы, <a href="#">сколько стоит плохой</a>? Команда <code>npm run build</code> не исправит UX.</p>
+  <h2>Плохой дизайн влияет на продажи</h2>
+  <ul>
+    <li>Высокий процент отказов</li>
+    <li>Низкое доверие к бренду</li>
+  </ul>
+  <blockquote class="blockquote">
+    Дизайн — это не то, как вещь выглядит, а то, как она работает.
+    <strong class="blockquote__author">Стив Джобс</strong>
+  </blockquote>
+  <pre><code>docker compose up -d --build</code></pre>
+  <table>
+    <tbody>
+      <tr><td>Аудит сайта</td><td>от 500€</td></tr>
+      <tr><td>Прототипирование</td><td>от 1000€</td></tr>
+    </tbody>
+  </table>
+  <hr>
+</article>
+          </div>
+        </div>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.feature-card</span><span class="ds-example__note">Иконка/номер выносится на поля слева от 992px (.node_card)</span></div>
+          <div class="ds-demo ds-demo--flush lg:pl-[200px]" data-snippet>
+<div class="feature-card">
+  <div class="feature-card__media"><i data-lucide="trending-down"></i></div>
+  <div>
+    <h3 class="feature-card__title">Плохой дизайн влияет на продажи</h3>
+    <p class="feature-card__text">Плохой дизайн приводит к большому проценту отказа от покупок на вашем сайте.</p>
+  </div>
+</div>
+<div class="feature-card">
+  <span class="feature-card__number">2</span>
+  <div>
+    <h3 class="feature-card__title">Планируйте заранее</h3>
+    <p class="feature-card__text">Нумерованный вариант карточки для пошаговых статей.</p>
+  </div>
+</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MOCKUPS ============ -->
+      <section class="ds-section" id="mockups">
+        <span class="ds-section__eyebrow">Компоненты</span>
+        <h2 class="ds-section__title">Мокапы для кейсов</h2>
+        <p class="ds-section__desc">Страница проекта: тёмный фон, скриншоты в рамке браузера, мобильные экраны — в горизонтальной галерее «телефонов».</p>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.browser-frame · .phone-frame · .gallery-scroll</span></div>
+          <div class="ds-demo ds-demo--dark" data-snippet>
+<div class="browser-frame">
+  <span class="browser-frame__dots" aria-hidden="true">
+    <span class="browser-frame__dot bg-[#e4514f]"></span>
+    <span class="browser-frame__dot bg-[#f4c025]"></span>
+    <span class="browser-frame__dot bg-[#3ec930]"></span>
+  </span>
+  <span class="browser-frame__bar" aria-hidden="true"></span>
+  <figure><img src="https://vivasart.com/uploads/images/cover/_cover/laol_cover.webp" alt="LA-OL — главная" width="1200" height="700" loading="lazy"></figure>
+</div>
+<div class="gallery-scroll">
+  <figure class="phone-frame"><img src="https://vivasart.com/uploads/images/cover/_th/dellen_cover.jpg" alt="" class="aspect-[9/16] w-full object-cover" loading="lazy"></figure>
+  <figure class="phone-frame"><img src="https://vivasart.com/uploads/images/cover/_th/spain_costas.webp" alt="" class="aspect-[9/16] w-full object-cover" loading="lazy"></figure>
+</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FOOTER ============ -->
+      <section class="ds-section" id="footer">
+        <span class="ds-section__eyebrow">Компоненты</span>
+        <h2 class="ds-section__title">Футер</h2>
+        <div class="ds-example">
+          <div class="ds-example__head"><span class="ds-example__name">.site-footer · .footer-nav · .footer-line</span><span class="ds-example__note">Линия под подписью светлеет при наведении</span></div>
+          <div class="ds-demo ds-demo--flush" data-snippet>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-nav" aria-label="Услуги">
+      <a href="/services" class="footer-nav__link">Разработка сайтов <small class="footer-nav__caption">01 создание технологических решений</small></a>
+      <a href="/ai-integration" class="footer-nav__link">Интеграция AI / ML <small class="footer-nav__caption">02 Искусственный интеллект</small></a>
+      <a href="/ecommerce" class="footer-nav__link">E-commerce <small class="footer-nav__caption">03 интернет магазины</small></a>
+      <a href="/crm-portals" class="footer-nav__link">CRM / Порталы <small class="footer-nav__caption">04 crm, интеграция, склад</small></a>
+    </nav>
+    <p class="footer-line">
+      <img src="https://vivasart.com/img/made_in.svg" alt="Made in Europe" width="110" height="36">
+      <a href="mailto:hello@example.com">hello@example.com</a>
+    </p>
+  </div>
+</footer>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ GATSBY ============ -->
+      <section class="ds-section" id="gatsby">
+        <span class="ds-section__eyebrow">Разработка</span>
+        <h2 class="ds-section__title">Перенос в GatsbyJS + Tailwind CSS 4</h2>
+        <div class="ds-prose">
+          <p>На этой странице Tailwind работает из CDN (<code>@tailwindcss/browser</code>) — это только для демо. В проекте всё то же самое живёт в одном CSS-файле и собирается PostCSS.</p>
+          <h3>1. Установка</h3>
+<pre><code>npm i -D tailwindcss @tailwindcss/postcss postcss gatsby-plugin-postcss
+npm i lucide-react</code></pre>
+          <h3>2. postcss.config.mjs</h3>
+<pre><code>export default {
+  plugins: { "@tailwindcss/postcss": {} },
+};</code></pre>
+          <h3>3. gatsby-config.js</h3>
+<pre><code>module.exports = { plugins: ["gatsby-plugin-postcss"] };</code></pre>
+          <h3>4. src/styles/global.css</h3>
+          <p>Скопируйте содержимое <code>&lt;style type="text/tailwindcss"&gt;</code> этой страницы (разделы 1–4, без «DOCS CHROME») после импорта Tailwind:</p>
+<pre><code>@import "tailwindcss";
+
+@theme static { /* …токены: цвета, шрифты, text-*, breakpoints… */ }
+:root { --dur-fast: 200ms; /* … */ }
+
+@custom-variant hover-fine { @media (hover: hover) and (pointer: fine) { &amp;:hover { @slot; } } }
+@custom-variant touch (@media (hover: none), (pointer: coarse));
+
+@layer base { /* … */ }
+@layer components { .btn { … } .site-header { … } /* … */ }</code></pre>
+          <h3>5. gatsby-browser.js</h3>
+<pre><code>import "./src/styles/global.css";
+
+// iOS Safari: включить :active для тап-фидбэка
+export const onClientEntry = () =&gt; {
+  document.addEventListener("touchstart", () =&gt; {}, { passive: true });
+};</code></pre>
+          <h3>6. Компоненты и иконки</h3>
+<pre><code>import { ArrowRight } from "lucide-react";
+
+export const Button = ({ variant, size, children, ...props }) =&gt; (
+  &lt;a className={["btn", variant &amp;&amp; `btn--${variant}`, size &amp;&amp; `btn--${size}`].filter(Boolean).join(" ")} {...props}&gt;
+    {children}
+    &lt;ArrowRight className="btn__icon" aria-hidden="true" /&gt;
+  &lt;/a&gt;
+);</code></pre>
+          <h3>Правила</h3>
+          <ul class="ds-list">
+            <li>Шрифт Inter подключите через <code>@fontsource-variable/inter</code> (самохостинг, без запроса к Google) и оставьте <code>--font-sans</code> как есть.</li>
+            <li>Если пишете стили в CSS-модулях компонентов, добавьте в начало <code>@reference "../styles/global.css";</code> — иначе <code>@apply</code> не увидит токены.</li>
+            <li>Bootstrap-сетку не переносим: <code>.row/.col-*</code> → <code>grid md:grid-cols-12 md:col-span-*</code> или компонентные раскладки (<code>.service-grid</code>, <code>.lab-grid</code>…).</li>
+            <li>Не возвращайте глобальный <code>* {transition}</code>; любой новый hover-эффект пишите через <code>hover-fine:</code> или <code>@media (hover:hover) and (pointer:fine)</code> + дублируйте в <code>:focus-visible</code> и <code>:active</code>.</li>
+            <li>AOS → <code>.fade-up</code> + IntersectionObserver (см. скрипт внизу этой страницы) или <code>framer-motion</code>.</li>
+            <li>Фоновые SVG-слова («DESIGN», «SERVICES», «BLOG») → компонент <code>.watermark</code> с <code>aria-hidden</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="ds-footer">VIVASART Design System · собрано на основе vivasart.com · Tailwind CSS 4 + Lucide</footer>
+    </main>
+  </div>
+
+  <script>
+    // ---------- Code snippets: берём HTML демо до отрисовки иконок ----------
+    const escapeIndent = (html) => {
+      const lines = html.replace(/^\n+|\s+$/g, '').split('\n');
+      const min = Math.min(...lines.filter(l => l.trim()).map(l => l.match(/^\s*/)[0].length));
+      return lines.map(l => l.slice(min)).join('\n');
+    };
+    document.querySelectorAll('[data-snippet]').forEach((demo) => {
+      const code = escapeIndent(demo.innerHTML);
+      const details = document.createElement('details');
+      details.className = 'ds-code';
+      details.innerHTML = '<summary class="ds-code__toggle"><i data-lucide="chevron-right"></i> HTML</summary>' +
+        '<button type="button" class="ds-code__copy"><i data-lucide="copy"></i><span>Копировать</span></button>' +
+        '<pre class="ds-code__pre"><code></code></pre>';
+      details.querySelector('code').textContent = code;
+      details.querySelector('.ds-code__copy').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        try { await navigator.clipboard.writeText(code); btn.querySelector('span').textContent = 'Скопировано'; }
+        catch { btn.querySelector('span').textContent = 'Ctrl+C'; }
+        setTimeout(() => (btn.querySelector('span').textContent = 'Копировать'), 1500);
+      });
+      demo.closest('.ds-example').appendChild(details);
+    });
+
+    // ---------- Colors ----------
+    const colorGroups = {
+      'Бренд': [['brand','Красный (CTA, акценты)'],['brand-600','theme-color'],['brand-50','Фон бейджей']],
+      'Текст': [['ink','Основной текст'],['ink-soft','Ссылки шапки, заголовки секций'],['ink-heading','Hero'],['graphite','Текст сервисов'],['subtle','Футер-линия'],['label','Label полей'],['muted','Вторичный, теги, лид']],
+      'Линии': [['line-strong','Линия заголовка'],['line','Бордер постов'],['divider','Разделитель языков'],['line-soft','Таблицы, hr']],
+      'Поверхности': [['paper','Карточки, поля'],['canvas','Фон сайта'],['mist','Цитата'],['sand','Лаборатория'],['watermark','Фоновые слова'],['night','Портфолио, футер'],['night-800','Browser-mockup'],['night-700','Phone-mockup'],['night-500','Линии на тёмном']],
+      'Акценты и статусы': [['highlight','Выделение, маска'],['sun','Hover тире'],['link','Ссылки в статьях, фокус'],['link-underline','Подчёркивание ссылок'],['code','Inline code'],['success','Успех, онлайн'],['error','Ошибка']],
+    };
+    const root = getComputedStyle(document.documentElement);
+    const sw = document.getElementById('swatches');
+    Object.entries(colorGroups).forEach(([group, items]) => {
+      const h = document.createElement('h3'); h.className = 'ds-subtitle'; h.textContent = group; sw.appendChild(h);
+      const grid = document.createElement('div'); grid.className = 'ds-swatch-grid';
+      items.forEach(([name, use]) => {
+        const v = root.getPropertyValue('--color-' + name).trim() || '—';
+        grid.insertAdjacentHTML('beforeend', `<div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--color-${name})"></div><div class="ds-swatch__body"><span class="ds-swatch__name">${use}</span><span class="ds-swatch__token">--color-${name}</span><span class="ds-swatch__hex">${v}</span></div></div>`);
+      });
+      sw.appendChild(grid);
+    });
+
+    // ---------- Type scale ----------
+    const types = [
+      ['hero','62px · 900 · Hero H1 (40px mobile = display)','Разработка сайтов','font-black'],
+      ['display-lg','52px · 800 · H1 «Контакты»','Заказать разработку','font-extrabold'],
+      ['display-md','42px · 700/800 · Заголовок секции, H1 статьи','Портфолио','font-bold'],
+      ['display','40px · 900 · Hero mobile','Привет!','font-black'],
+      ['display-sm','32px · 800 · H1 статьи mobile, карточки','Плохой дизайн — это дорого','font-extrabold'],
+      ['title','28px · 700/800 · Посты, футер','Как упростить сбор аналитики?','font-bold'],
+      ['title-sm','26px · 700 · Заголовок секции mobile, телефон','+34 722 677 726','font-bold'],
+      ['subtitle','24px · 300 · Подзаголовок hero','Веб Дизайнер, программист','font-light'],
+      ['lead','22px · 300 · Лид, поля формы','Заметки и уроки, тут я делюсь опытом','font-light text-muted'],
+      ['body-lg','20px · 400 · Текст статьи','Если вы думаете, что хороший дизайн — это дорого, вы правы.',''],
+      ['body','18px · 300/400 · Базовый, навигация','Вот уже более 15ти лет я создаю классные сайты.',''],
+      ['ui','16px · Кнопка --sm, цитата','Отправить сообщение',''],
+      ['note','15px · Текст сервисов','Разрабатываю веб приложения и CRM системы','text-graphite'],
+      ['small','14px · Мета, label, футер','Ваше имя','text-label'],
+      ['meta','13px · Языки, год','RU / ES / EN','text-muted'],
+      ['caption','12px · UPPERCASE +1px · Теги, «Все заметки»','Дизайн · SEO · Работа','uppercase tracking-[1px] text-muted'],
+    ];
+    const ts = document.getElementById('type-scale');
+    types.forEach(([t, meta, sample, cls]) => {
+      ts.insertAdjacentHTML('beforeend', `<div class="ds-type-row"><div class="ds-type-row__meta"><b>text-${t}</b>${meta}</div><div class="ds-type-row__sample text-${t} ${cls}">${sample}</div></div>`);
+    });
+
+    // ---------- Spacing ----------
+    const spacing = [
+      [5,'1.25','Отступ тега, мелкие зазоры'],[10,'2.5','Карточка контакта, пагинация'],[15,'[15px] / 4','Поля контейнера, инпутов'],[20,'5','Паддинг карточки сервиса'],
+      [30,'[30px] / 7.5','Отступ между полями формы, карточка статьи'],[40,'10','Секция mobile, паддинг кнопки по X'],[60,'15','Hero mobile, форма, блоки'],
+      [90,'[90px]','Секция desktop, intro-карточка'],[120,'30','Hero desktop'],
+    ];
+    const sr = document.getElementById('spacing-rows');
+    spacing.forEach(([px, tw, use]) => sr.insertAdjacentHTML('beforeend', `<tr><td>${px}px</td><td><code>p-${tw}</code></td><td>${use}</td><td><div class="ds-space-bar" style="width:${px * 2}px"></div></td></tr>`));
+
+    // ---------- Icons ----------
+    lucide.createIcons();
+
+    // ---------- iOS: включить :active ----------
+    document.addEventListener('touchstart', () => {}, { passive: true });
+
+    // ---------- Mobile nav ----------
+    document.querySelectorAll('[data-nav-toggle]').forEach((btn) => {
+      const nav = document.getElementById(btn.getAttribute('aria-controls'));
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(open));
+        nav.classList.toggle('is-open', open);
+        btn.innerHTML = `<i data-lucide="${open ? 'x' : 'menu'}" class="size-6"></i>`;
+        lucide.createIcons();
+      });
+    });
+
+    // ---------- Replay reveal-mask ----------
+    document.querySelectorAll('[data-replay]').forEach((b) => b.addEventListener('click', () => {
+      b.closest('.ds-example').querySelectorAll('.reveal-mask').forEach((m) => {
+        const c = m.className; m.className = ''; void m.offsetWidth; m.className = c;
+        m.querySelector('span').style.animation = 'none'; void m.offsetWidth; m.querySelector('span').style.animation = '';
+      });
+    }));
+
+    // ---------- fade-up (замена AOS) ----------
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.ds-example').forEach((el) => { el.classList.add('fade-up'); io.observe(el); });
+
+    // ---------- Sidebar scroll-spy ----------
+    const links = [...document.querySelectorAll('.ds-sidebar__link')];
+    const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((l) => {
+        const on = l.getAttribute('href') === '#' + e.target.id;
+        l.classList.toggle('is-active', on);
+        if (on && window.innerWidth < 992) l.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      });
+    }), { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('.ds-section').forEach((s) => spy.observe(s));
+  </script>
+</body>
+</html>
