@@ -3,7 +3,7 @@ import { graphql, Link } from "gatsby"
 import { ChevronRight } from "lucide-react"
 import Layout from "../components/Layout"
 import Seo from "../components/Seo"
-import { CategoryNav, ListingBody } from "./listing"
+import { CategoryNav, ListingBody } from "../components/Listing"
 import { t } from "../i18n/dictionary"
 import { getIndexPath } from "../utils/content"
 

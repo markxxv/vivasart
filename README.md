@@ -5,11 +5,26 @@ Working Gatsby starter for a multilingual portfolio/blog/lab website where conte
 ## Run
 
 ```bash
+nvm use        # Node 22 LTS (.nvmrc); any Node >= 20.11 works
 npm i
 npm run dev
 ```
 
 No `package-lock.json` is included. `.npmrc` also disables package-lock generation.
+
+After pulling dependency changes, reinstall from scratch: `rm -rf node_modules .cache public && npm i`.
+
+### Dependency overrides (package.json → `overrides`)
+
+- `sharp` → one modern version (0.35.x) for gatsby-plugin-sharp, gatsby-transformer-sharp and gatsby-sharp. Gatsby 5 ships sharp 0.32, whose libvips build crashes on macOS during `IMAGE_PROCESSING` (`malloc: Heap corruption detected … Incorrect guard value`). It also had libvips CVEs. Newer sharp uses prebuilt `@img/*` binaries, so no install scripts are needed.
+- `react-server-dom-webpack` → uses the project's React (removes the `npm warn ERESOLVE overriding peer dependency` noise from gatsby's experimental dependency).
+- `node-fetch@2` → `whatwg-url@14` (node-fetch only uses it as a fallback for the native `URL`; the old v5 required the deprecated `punycode` core module).
+- `lodash` → patched 4.18.
+
+### Console noise
+
+- `.npmrc` sets `node-options=--disable-warning=DEP0040`. This silences only the `punycode` deprecation from `@parcel/reporter-dev-server@2.8.3`, which is pinned inside gatsby (used for compiling `gatsby-*.mjs`). Gatsby re-prints that worker stderr as ` ERROR  UNKNOWN`. It works for `npm run …`/`npx`. If you call `./node_modules/.bin/gatsby` directly, the harmless warning is back.
+- `npm audit` still reports issues in gatsby 5's own build-time toolchain (webpack, parcel, eslint 7, lodash/tmp/uuid in sub-dependencies). They do not ship to the static site. `npm audit fix --force` would downgrade gatsby packages to v2, so don't run it.
 
 ## What is included
 

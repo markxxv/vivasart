@@ -12,6 +12,8 @@ const FORM_NAME = "contact"
 const endpoint = process.env.GATSBY_FORM_ENDPOINT || ""
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+// window.fetch (а не fetch): иначе Gatsby подставляет в SSR-бандл полифилл node-fetch,
+// который тянет устаревший модуль punycode (DEP0040 + «ERROR UNKNOWN» в консоли)
 const encode = (formData) => new URLSearchParams(Array.from(formData.entries())).toString()
 
 export default function ContactForm({ lang }) {
@@ -54,8 +56,8 @@ export default function ContactForm({ lang }) {
     setMessage("")
     try {
       const response = endpoint
-        ? await fetch(endpoint, { method: "POST", body: formData, headers: { Accept: "application/json" } })
-        : await fetch("/", {
+        ? await window.fetch(endpoint, { method: "POST", body: formData, headers: { Accept: "application/json" } })
+        : await window.fetch("/", {
             method: "POST",
             headers: { "Content-Type": "application/x-www-form-urlencoded" },
             body: encode(formData),

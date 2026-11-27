@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react"
 import Layout from "../components/Layout"
 import Seo from "../components/Seo"
-import { NotFoundContent } from "../templates/not-found"
+import NotFoundContent from "../components/NotFoundContent"
 import { t } from "../i18n/dictionary"
 import { defaultLang, langFromPath, languages } from "../utils/content"
 
