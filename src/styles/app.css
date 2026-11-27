@@ -304,7 +304,7 @@
   .tag-cloud__link--active { @apply font-bold text-brand decoration-brand; }
 
   /* ---------- Site header ---------- */
-  .site-header { @apply relative z-40 bg-canvas py-[7px]; }
+  .site-header { @apply relative z-40 bg-canvas py-[7px] lg:py-4; } /* как на vivasart.com: шапка 75px на десктопе, лого/меню по центру */
       .site-header .wrap { @apply relative; }
   .site-header--transparent { @apply bg-transparent; }
   .site-header__inner { @apply flex items-center justify-between; }

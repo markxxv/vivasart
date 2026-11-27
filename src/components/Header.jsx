@@ -5,13 +5,12 @@ import LanguageSwitcher from "./LanguageSwitcher"
 import { t } from "../i18n/dictionary"
 import { homePath, getIndexPath } from "../utils/content"
 
+// Как на vivasart.com: Главная, Работы, Обо мне, Контакты. Блог и лаборатория доступны по ссылкам с главной.
 export const navItems = (lang) => {
   const d = t(lang)
   return [
     { key: "home", label: d.nav.home, to: homePath(lang) },
     { key: "portfolio", label: d.nav.portfolio, to: getIndexPath(lang, "portfolio") },
-    { key: "blog", label: d.nav.blog, to: getIndexPath(lang, "blog") },
-    { key: "lab", label: d.nav.lab, to: getIndexPath(lang, "lab") },
     { key: "about", label: d.nav.about, to: `/${lang}/about` },
     { key: "contacts", label: d.nav.contact, to: `/${lang}/contact` },
   ]
