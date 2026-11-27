@@ -1,58 +1,92 @@
 import React from "react"
 import { graphql, Link } from "gatsby"
+import { Rss } from "lucide-react"
 import Layout from "../components/Layout"
 import Seo from "../components/Seo"
-import ContentCard from "../components/ContentCard"
-import { dictionary, filterPublished, sortByDateDesc } from "../utils/content"
+import { FolioTile, EntryRow, EmptyState } from "../components/Cards"
+import { t } from "../i18n/dictionary"
+import { getCategoryPath, getIndexPath } from "../utils/content"
+
+export const CategoryNav = ({ lang, type, items, current }) => {
+  const d = t(lang)
+  const categories = Array.from(
+    new Map(
+      items
+        .filter((i) => i.frontmatter.category)
+        .map((i) => [i.frontmatter.category, i.frontmatter.categoryLabel || i.frontmatter.category])
+    ).entries()
+  )
+  if (!categories.length || type === "portfolio") return null
+  return (
+    <nav className="tag-cloud listing__nav" aria-label={d.categories}>
+      {categories.map(([slug, label]) => (
+        <Link
+          key={slug}
+          to={getCategoryPath(lang, type, slug)}
+          className={slug === current ? "tag-cloud__link tag-cloud__link--active" : "tag-cloud__link"}
+          aria-current={slug === current ? "page" : undefined}
+        >
+          {label}
+        </Link>
+      ))}
+    </nav>
+  )
+}
+
+export const ListingBody = ({ lang, type, items }) => {
+  const d = t(lang)
+  if (!items.length) return <EmptyState>{d.empty}</EmptyState>
+  if (type === "portfolio") {
+    return (
+      <div className="folio-index">
+        {items.map((node) => (
+          <FolioTile key={node.id} node={node} />
+        ))}
+      </div>
+    )
+  }
+  return (
+    <div className="entry-list">
+      {items.map((node) => (
+        <EntryRow key={node.id} node={node} />
+      ))}
+    </div>
+  )
+}
 
 export default function ListingTemplate({ data, pageContext }) {
   const { lang, type } = pageContext
-  const d = dictionary[lang] || dictionary.ru
-  const items = sortByDateDesc(
-    filterPublished(data.allMdx.nodes).filter((node) => node.frontmatter.type === type && node.frontmatter.lang === lang)
-  )
-  const categories = Array.from(new Map(items.filter((item) => item.frontmatter.category).map((item) => [item.frontmatter.category, item.frontmatter.categoryLabel || item.frontmatter.category])).entries())
-  const title = d[type] || type
+  const d = t(lang)
+  const items = data.allMdx.nodes
 
   return (
     <Layout pageContext={pageContext}>
-      <main className="listing_page">
-        <header className="listing_header">
-          <p className="section_kicker">Index</p>
-          <h1>{title}</h1>
-          <p>{items.length} items sorted by publication date.</p>
-        </header>
-
-        {categories.length ? (
-          <nav className="category_nav" aria-label="Categories">
-            {categories.map(([slug, label]) => (
-              <Link key={slug} to={`/${lang}/${type}/category/${slug}/`}>
-                {label}
-              </Link>
-            ))}
-          </nav>
-        ) : null}
-
-        {items.length ? (
-          <div className="listing_grid">
-            {items.map((item) => (
-              <ContentCard key={item.id} item={item} variant={type} />
-            ))}
-          </div>
-        ) : (
-          <p className="empty_state">{d.empty}</p>
-        )}
-      </main>
+      <header className="page-head wrap">
+        <h1 className="page-head__title">{d.sections[type]}</h1>
+        {d.leads[type] ? <p className="page-head__lead">{d.leads[type]}</p> : null}
+        <p className="page-head__meta">
+          <span>{d.itemsCount(items.length)}</span>
+          {type !== "portfolio" ? (
+            <a href={`${getIndexPath(lang, type)}/rss.xml`} className="section__more inline-flex items-center gap-1">
+              <Rss className="size-3.5" aria-hidden="true" /> {d.rss}
+            </a>
+          ) : null}
+        </p>
+      </header>
+      <section className="listing wrap">
+        <CategoryNav lang={lang} type={type} items={items} />
+        <ListingBody lang={lang} type={type} items={items} />
+      </section>
     </Layout>
   )
 }
 
 export const Head = ({ pageContext }) => {
-  const d = dictionary[pageContext.lang] || dictionary.ru
+  const d = t(pageContext.lang)
   return (
     <Seo
-      title={d[pageContext.type] || pageContext.type}
-      description={`${d[pageContext.type] || pageContext.type} index`}
+      title={d.sections[pageContext.type]}
+      description={d.leads[pageContext.type]}
       lang={pageContext.lang}
       path={pageContext.currentPath}
       type="page"
@@ -62,27 +96,17 @@ export const Head = ({ pageContext }) => {
 }
 
 export const query = graphql`
-  query ListingTemplate {
-    allMdx(sort: { frontmatter: { date: DESC } }) {
+  query ListingTemplate($lang: String!, $type: String!) {
+    allMdx(
+      filter: { frontmatter: { type: { eq: $type }, lang: { eq: $lang }, draft: { ne: true } } }
+      sort: { frontmatter: { date: DESC } }
+    ) {
       nodes {
         id
         frontmatter {
-          type
-          lang
-          slug
-          title
-          description
-          excerpt
-          date
-          category
-          categoryLabel
-          draft
-          coverAlt
-          cover {
-            childImageSharp {
-              gatsbyImageData(width: 900, height: 620, placeholder: BLURRED, formats: [AUTO, WEBP, AVIF])
-            }
-          }
+          ...CardFrontmatter
+          displayDate: date(formatString: "D MMMM YYYY", locale: $lang)
+          isoDate: date(formatString: "YYYY-MM-DD")
         }
       }
     }

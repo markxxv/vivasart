@@ -1,17 +1,20 @@
 import React from "react"
 import { Link } from "gatsby"
+import { languageLabels, t } from "../i18n/dictionary"
 
-export default function LanguageSwitcher({ links = [] }) {
+export default function LanguageSwitcher({ lang, links = [] }) {
   return (
-    <nav className="main_header_lang" aria-label="Language switcher">
+    <nav className="lang-switch" aria-label={t(lang).languageNav}>
       {links.map((link) => (
         <Link
           key={link.lang}
           to={link.path}
-          className={link.isCurrent ? "main_header_lang_link main_header_lang_link_active" : "main_header_lang_link"}
           hrefLang={link.lang}
+          lang={link.lang}
+          className={link.isCurrent ? "lang-switch__link lang-switch__link--active" : "lang-switch__link"}
+          aria-current={link.isCurrent ? "true" : undefined}
         >
-          {link.label}
+          {languageLabels[link.lang]}
         </Link>
       ))}
     </nav>

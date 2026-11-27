@@ -27,7 +27,42 @@ No `package-lock.json` is included. `.npmrc` also disables package-lock generati
 - SEO component with canonical, hreflang, Open Graph, Twitter Card and JSON-LD
 - index pages for portfolio, blog and lab
 - category pages for blog and lab
-- latest widgets on the homepage
+- homepage like vivasart.com: hero, intro, services, portfolio (4 large + thumbs), skills, clients, pricing, latest blog and lab
+- design-system tokens + BEM components (`design-system/index.html` → `src/styles/app.css`), touch-safe hover (`hover-fine`)
+- Inter (`@fontsource-variable/inter`), icons from `lucide-react`
+- central UI dictionary `src/i18n/dictionary.js` (ru / en / es)
+- sitemap with hreflang alternates, `robots.txt`, RSS per language for blog and lab (`/{lang}/blog/rss.xml`, `/{lang}/lab/rss.xml`)
+- about page with CV timeline, contacts page with country cards and a working form
+- 404 per language (`/{lang}/404` + Netlify `_redirects`)
+
+## URLs
+
+`trailingSlash: "never"`. Russian also lives under `/ru` (`/` is a copy of `/ru` with canonical → `/ru`).
+
+```txt
+/{lang}                      home
+/{lang}/about                about (CV)
+/{lang}/contact              contacts + form
+/{lang}/folio[/slug]         portfolio
+/{lang}/blog[/slug]          blog, /{lang}/blog/category/{category}
+/{lang}/lab[/slug]           lab,  /{lang}/lab/category/{category}
+```
+
+## Contact form
+
+- Netlify hosting: works out of the box (Netlify Forms, `data-netlify` + honeypot `bot-field`). Enable form detection in Netlify → Forms.
+- Other hosting: set `GATSBY_FORM_ENDPOINT` (e.g. `https://formspree.io/f/xxxxxxx`) at build time — the form posts there as JSON-accepting FormData.
+
+## Static data
+
+UI-free content blocks live in YAML (one file per language, `ru` is the fallback):
+
+```txt
+content/data/site.{lang}.yml     # e-mail, phone, 4 service links (header/footer)
+content/data/home.{lang}.yml     # hero, intro, services, skills, clients, pricing
+content/data/about.{lang}.yml    # CV timeline
+content/data/contact.{lang}.yml  # country cards (current: true → «now here» badge)
+```
 
 ## Content structure
 
@@ -83,12 +118,16 @@ categoryLabel: MDX
 
 ```txt
 gatsby-node.mjs                 # routes, indexes, categories, i18n links
-src/templates/home.jsx          # homepage, intentionally mostly single-file
+src/templates/home.jsx          # homepage
 src/templates/page.jsx          # generic landing page
 src/templates/portfolio.jsx     # portfolio detail
 src/templates/post.jsx          # blog/lab detail
 src/templates/listing.jsx       # index pages
 src/templates/category.jsx      # category pages
+src/templates/not-found.jsx     # per-language 404
+src/utils/routes.mjs            # URL helpers shared by gatsby-node, gatsby-config and components
+src/i18n/dictionary.js          # UI strings
+src/components/ContactForm.jsx  # Netlify Forms / Formspree
 src/components/Seo.jsx          # SEO + hreflang + JSON-LD
 src/styles/app.css              # Tailwind v4 + semantic classes
 ```

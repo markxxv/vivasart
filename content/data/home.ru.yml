@@ -1,0 +1,68 @@
+# Статичные блоки главной. Последние записи (портфолио, блог, лаборатория) подтягиваются автоматически.
+hero:
+  watermark: Design
+  title: Разработка сайтов
+  accent: в Испании и Швеции
+  subtitle: Веб Дизайнер, программист, Digital Marketing Expert
+  caption: — CTO at Zaltsman Media —
+intro:
+  title: Привет!
+  subtitle: Меня зовут Марк
+  photo: /img/mark_vi.webp
+  photoAlt: Марк — веб-дизайнер и разработчик
+  text:
+    - Вот уже более 15 лет я создаю классные сайты и корпоративный стиль.
+    - Живу в красивейшем городе мира — Барселоне, а лето провожу в прохладном Сконе. Работаю с клиентами по всему миру.
+    - У меня огромный опыт в программировании и графическом дизайне, а также целая команда Digital-специалистов из Zaltsman Media, готовых вывести ваш бизнес на новые высоты.
+services:
+  - icon: app-window
+    title: Веб приложения
+    text: Разрабатываю веб-приложения, индивидуальные CRM-системы, проектирую базы данных и комплексные API.
+  - icon: brain-circuit
+    title: AI / ML Решения
+    text: "Интегрирую ИИ и машинное обучение: автоматический перевод, защита от спама, классификация данных, персонализация."
+  - icon: pen-tool
+    title: Веб дизайн
+    text: Создаю сочный дизайн, который продаёт продукт, показывает его лучшие стороны и доносит ценности бренда.
+  - icon: monitor-smartphone
+    title: Создание сайтов
+    text: Разрабатываю сайты и интернет-магазины любой сложности с грамотным интерфейсом и удобной навигацией.
+  - icon: gauge
+    title: Оптимизация
+    text: Учитываю последние рекомендации Google. Сайты готовы к продвижению с момента запуска.
+  - icon: messages-square
+    title: Консалтинг
+    text: Помогаю найти слабые места онлайн-продуктов, построить архитектуру, улучшить UX и воронку продаж.
+skills:
+  lead: Основные направления моей работы и инструменты, которые я использую
+  groups:
+    - title: Чем я занимаюсь
+      items: [Фулстек разработка, e-commerce, Дизайн UI/UX, Разработка CRM систем, Web приложения, Консультации]
+    - title: Стек технологий
+      items: [Веб дизайн и вёрстка, JavaScript / React / Vue, Node.js, PHP / Laravel, Python, Craft CMS]
+    - title: Инструменты
+      items: [macOS, VS Code / WebStorm, Vite, Docker, Figma, Adobe Photoshop]
+clients:
+  lead: Имею опыт работы с лидерами рынка — как российскими (РЖД, Ростех), так и международными компаниями (General Electric, Schmitz Cargobull).
+  logos:
+    - { src: /img/clients/client-01.gif, alt: Ростех }
+    - { src: /img/clients/client-02.gif, alt: РЖД }
+    - { src: /img/clients/client-03.gif, alt: General Electric }
+    - { src: /img/clients/client-04.gif, alt: Schmitz Cargobull }
+    - { src: /img/clients/client-05.gif, alt: Крокус Экспо }
+    - { src: /img/clients/client-06.gif, alt: МЦД РЖД }
+pricing:
+  lead: Приблизительный разброс цен на типовые виды работ. Конечная цена зависит от задач проекта.
+  groups:
+    - title: Консалтинг
+      rows:
+        - { label: Аудит сайта, price: от 500€ }
+        - { label: Прототипирование, price: от 1000€ }
+        - { label: Консультация, price: от 100€, unit: /час }
+        - { label: Тех-поддержка, price: от 100€, unit: /час }
+    - title: Разработка сайтов
+      rows:
+        - { label: Лендинг, price: от 1500€ }
+        - { label: Корпоративный сайт, price: от 3000€ }
+        - { label: Интернет-магазин, price: от 5000€ }
+        - { label: CRM / веб-приложение, price: от 8000€ }

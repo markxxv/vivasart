@@ -1,0 +1,20 @@
+email: markvivas2@gmail.com
+phone: "+34 722 677 726"
+phoneHref: "tel:+34722677726"
+services:
+  - index: "01"
+    title: Web development
+    caption: building technology solutions
+    to: "#services"
+  - index: "02"
+    title: AI / ML integration
+    caption: artificial intelligence
+    to: "#services"
+  - index: "03"
+    title: E-commerce
+    caption: online stores
+    to: "#services"
+  - index: "04"
+    title: CRM / Portals
+    caption: crm, integrations, warehouse, accounting
+    to: "#services"

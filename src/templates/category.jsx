@@ -1,81 +1,79 @@
 import React from "react"
 import { graphql, Link } from "gatsby"
+import { ChevronRight } from "lucide-react"
 import Layout from "../components/Layout"
 import Seo from "../components/Seo"
-import ContentCard from "../components/ContentCard"
-import { dictionary, filterPublished, sortByDateDesc } from "../utils/content"
+import { CategoryNav, ListingBody } from "./listing"
+import { t } from "../i18n/dictionary"
+import { getIndexPath } from "../utils/content"
 
 export default function CategoryTemplate({ data, pageContext }) {
-  const { lang, type, category } = pageContext
-  const d = dictionary[lang] || dictionary.ru
-  const items = sortByDateDesc(
-    filterPublished(data.allMdx.nodes).filter(
-      (node) => node.frontmatter.type === type && node.frontmatter.lang === lang && node.frontmatter.category === category
-    )
-  )
-  const label = items[0]?.frontmatter.categoryLabel || category
+  const { lang, type, category, categoryLabel } = pageContext
+  const d = t(lang)
+  const items = data.items.nodes
 
   return (
     <Layout pageContext={pageContext}>
-      <main className="listing_page">
-        <header className="listing_header">
-          <p className="section_kicker">{d.category}</p>
-          <h1>{label}</h1>
-          <p>
-            <Link to={`/${lang}/${type}/`}>{d[type] || type}</Link> / {items.length} items sorted by publication date.
-          </p>
-        </header>
-
-        {items.length ? (
-          <div className="listing_grid">
-            {items.map((item) => (
-              <ContentCard key={item.id} item={item} variant={type} />
-            ))}
-          </div>
-        ) : (
-          <p className="empty_state">{d.empty}</p>
-        )}
-      </main>
+      <header className="page-head wrap">
+        <nav className="breadcrumbs" aria-label={d.breadcrumbs}>
+          <Link to={getIndexPath(lang, type)} className="breadcrumbs__link">
+            {d.sections[type]}
+          </Link>
+          <ChevronRight className="breadcrumbs__sep" aria-hidden="true" />
+          <span className="breadcrumbs__current">{d.category}</span>
+        </nav>
+        <h1 className="page-head__title">{categoryLabel || category}</h1>
+        <p className="page-head__meta">{d.itemsCount(items.length)}</p>
+      </header>
+      <section className="listing wrap">
+        <CategoryNav lang={lang} type={type} items={data.all.nodes} current={category} />
+        <ListingBody lang={lang} type={type} items={items} />
+      </section>
     </Layout>
   )
 }
 
 export const Head = ({ pageContext }) => {
-  const d = dictionary[pageContext.lang] || dictionary.ru
+  const d = t(pageContext.lang)
+  const label = pageContext.categoryLabel || pageContext.category
   return (
     <Seo
-      title={`${d.category}: ${pageContext.category}`}
-      description={`${d[pageContext.type] || pageContext.type} category ${pageContext.category}`}
+      title={`${label} — ${d.sections[pageContext.type]}`}
+      description={`${d.category}: ${label}. ${d.leads[pageContext.type] || ""}`}
       lang={pageContext.lang}
       path={pageContext.currentPath}
       type="page"
       languageLinks={pageContext.languageLinks}
+      breadcrumbs={[
+        { name: d.sections[pageContext.type], path: getIndexPath(pageContext.lang, pageContext.type) },
+        { name: label, path: pageContext.currentPath },
+      ]}
     />
   )
 }
 
 export const query = graphql`
-  query CategoryTemplate {
-    allMdx(sort: { frontmatter: { date: DESC } }) {
+  query CategoryTemplate($lang: String!, $type: String!, $category: String!) {
+    items: allMdx(
+      filter: {
+        frontmatter: { type: { eq: $type }, lang: { eq: $lang }, category: { eq: $category }, draft: { ne: true } }
+      }
+      sort: { frontmatter: { date: DESC } }
+    ) {
       nodes {
         id
         frontmatter {
-          type
-          lang
-          slug
-          title
-          description
-          excerpt
-          date
+          ...CardFrontmatter
+          displayDate: date(formatString: "D MMMM YYYY", locale: $lang)
+          isoDate: date(formatString: "YYYY-MM-DD")
+        }
+      }
+    }
+    all: allMdx(filter: { frontmatter: { type: { eq: $type }, lang: { eq: $lang }, draft: { ne: true } } }) {
+      nodes {
+        frontmatter {
           category
           categoryLabel
-          draft
-          coverAlt
-          cover {
-            childImageSharp {
-              gatsbyImageData(width: 900, height: 620, placeholder: BLURRED, formats: [AUTO, WEBP, AVIF])
-            }
-          }
         }
       }
     }

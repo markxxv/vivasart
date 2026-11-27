@@ -1,20 +1,30 @@
 import React from "react"
-import { Link } from "gatsby"
+import SmartLink from "./SmartLink"
+import { t } from "../i18n/dictionary"
 
-export default function Footer({ lang = "ru", labels = {} }) {
+export default function Footer({ lang, site = {} }) {
+  const d = t(lang)
+  const services = site.services || []
+
   return (
-    <footer className="main_footer">
-      <div className="main_footer_inner">
-        <div>
-          <p className="main_footer_logo">Vivasart</p>
-          <p className="main_footer_text">Web design, development, portfolio, blog and lab.</p>
-        </div>
-
-        <nav className="main_footer_nav" aria-label="Footer navigation">
-          <Link to={`/${lang}/portfolio/`}>{labels.portfolio || "Portfolio"}</Link>
-          <Link to={`/${lang}/blog/`}>{labels.blog || "Blog"}</Link>
-          <Link to={`/${lang}/lab/`}>{labels.lab || "Lab"}</Link>
-        </nav>
+    <footer className="site-footer">
+      <div className="wrap">
+        {services.length ? (
+          <nav className="footer-nav" aria-label={d.footerNav}>
+            {services.map((s) => (
+              <SmartLink key={s.index} lang={lang} to={s.to} className="footer-nav__link">
+                {s.title}
+                <small className="footer-nav__caption">
+                  {s.index} {s.caption}
+                </small>
+              </SmartLink>
+            ))}
+          </nav>
+        ) : null}
+        <p className="footer-line">
+          <img src="/img/made_in.svg" alt={d.madeIn} width="110" height="36" />
+          {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : null}
+        </p>
       </div>
     </footer>
   )

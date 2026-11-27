@@ -1,0 +1,7 @@
+cv:
+  - { group: present, period: since 2016, role: CTO at Zaltsman Media, city: Frankfurt / Stockholm / Barcelona }
+  - { group: present, period: since 2014, role: UI/UX consultant — private practice, city: Barcelona / Stockholm / Frankfurt }
+  - { group: past, period: 2017 — 2022, role: "Co-founder at Fénix Digital, sold in 2022", city: Barcelona }
+  - { group: past, period: 2011 — 2014, role: Team Lead at MF-Studio, city: Moscow }
+  - { group: past, period: 2009 — 2011, role: Project coordinator at Progress Studio, city: Krasnodar }
+  - { group: past, period: 2008 — 2009, role: Web Developer at Progress Studio, city: Krasnodar }

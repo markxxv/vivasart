@@ -1,35 +1,35 @@
 import { useEffect } from "react"
+import { t } from "../i18n/dictionary"
 
-export default function CodeCopyEnhancer() {
+/** Добавляет кнопку «Копировать» к блокам кода rehype-pretty-code. */
+export default function CodeCopyEnhancer({ lang }) {
   useEffect(() => {
-    const figures = document.querySelectorAll("[data-rehype-pretty-code-figure]")
-
-    figures.forEach((figure) => {
-      if (figure.querySelector(".code_copy_button")) return
-
-      const pre = figure.querySelector("pre")
+    const d = t(lang)
+    const cleanups = []
+    document.querySelectorAll("[data-rehype-pretty-code-figure]").forEach((figure) => {
+      if (figure.querySelector(".code-copy")) return
       const code = figure.querySelector("code")
-      if (!pre || !code) return
+      if (!code) return
 
       const button = document.createElement("button")
       button.type = "button"
-      button.className = "code_copy_button"
-      button.textContent = "Copy"
-      button.addEventListener("click", async () => {
+      button.className = "code-copy"
+      button.textContent = d.copy
+      const onClick = async () => {
         try {
           await navigator.clipboard.writeText(code.textContent || "")
-          button.textContent = "Copied"
-          window.setTimeout(() => {
-            button.textContent = "Copy"
-          }, 1200)
+          button.textContent = d.copied
         } catch (error) {
-          button.textContent = "Error"
+          button.textContent = d.copyError
         }
-      })
-
+        window.setTimeout(() => (button.textContent = d.copy), 1200)
+      }
+      button.addEventListener("click", onClick)
       figure.appendChild(button)
+      cleanups.push(() => button.remove())
     })
-  }, [])
+    return () => cleanups.forEach((fn) => fn())
+  }, [lang])
 
   return null
 }

@@ -1,0 +1,67 @@
+hero:
+  watermark: Design
+  title: Web development
+  accent: in Spain and Sweden
+  subtitle: Web designer, developer, Digital Marketing Expert
+  caption: — CTO at Zaltsman Media —
+intro:
+  title: Hello!
+  subtitle: My name is Mark
+  photo: /img/mark_vi.webp
+  photoAlt: Mark — web designer and developer
+  text:
+    - For more than 15 years I have been building great websites and brand identities.
+    - I live in the most beautiful city in the world — Barcelona — and spend summers in cool Skåne. I work with clients all over the world.
+    - I have deep experience in programming and graphic design, plus a whole team of digital specialists at Zaltsman Media ready to take your business further.
+services:
+  - icon: app-window
+    title: Web applications
+    text: I build web applications and custom CRM systems, design databases and complex APIs.
+  - icon: brain-circuit
+    title: AI / ML solutions
+    text: I integrate AI and machine learning — automatic translation, spam protection, data classification, personalisation.
+  - icon: pen-tool
+    title: Web design
+    text: Vivid design that sells your product, shows its best sides and communicates your brand values.
+  - icon: monitor-smartphone
+    title: Websites
+    text: Websites and online stores of any complexity with a clear interface and easy navigation.
+  - icon: gauge
+    title: Optimisation
+    text: I follow the latest Google guidelines. Sites are ready for promotion from day one.
+  - icon: messages-square
+    title: Consulting
+    text: I help find weak spots in online products, design architecture, improve UX and the sales funnel.
+skills:
+  lead: Main areas of my work and the tools I use
+  groups:
+    - title: What I do
+      items: [Full-stack development, e-commerce, UI/UX design, CRM development, Web applications, Consulting]
+    - title: Tech stack
+      items: [Web design & HTML/CSS, JavaScript / React / Vue, Node.js, PHP / Laravel, Python, Craft CMS]
+    - title: Tools
+      items: [macOS, VS Code / WebStorm, Vite, Docker, Figma, Adobe Photoshop]
+clients:
+  lead: I have worked with market leaders, from large Russian companies to international brands such as General Electric and Schmitz Cargobull.
+  logos:
+    - { src: /img/clients/client-01.gif, alt: Rostec }
+    - { src: /img/clients/client-02.gif, alt: Russian Railways }
+    - { src: /img/clients/client-03.gif, alt: General Electric }
+    - { src: /img/clients/client-04.gif, alt: Schmitz Cargobull }
+    - { src: /img/clients/client-05.gif, alt: Crocus Expo }
+    - { src: /img/clients/client-06.gif, alt: MCD }
+pricing:
+  lead: Approximate prices for typical work. The final price depends on the project.
+  groups:
+    - title: Consulting
+      rows:
+        - { label: Website audit, price: from €500 }
+        - { label: Prototyping, price: from €1000 }
+        - { label: Consultation, price: from €100, unit: /hour }
+        - { label: Tech support, price: from €100, unit: /hour }
+    - title: Website development
+      rows:
+        - { label: Landing page, price: from €1500 }
+        - { label: Corporate website, price: from €3000 }
+        - { label: Online store, price: from €5000 }
+        - { label: CRM / web app, price: from €8000 }

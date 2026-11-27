@@ -1,84 +1,59 @@
+import fs from "node:fs"
 import path from "node:path"
+import yaml from "js-yaml"
+import {
+  languages,
+  defaultLang,
+  homePath,
+  getIndexPath,
+  getCategoryPath,
+  getContentPath,
+} from "./src/utils/routes.mjs"
 
-const defaultLang = "ru"
-const languages = ["ru", "en", "es"]
-const labels = {
-  ru: { name: "RU", home: "Главная", portfolio: "Работы", blog: "Блог", lab: "Лаборатория" },
-  en: { name: "EN", home: "Home", portfolio: "Portfolio", blog: "Blog", lab: "Lab" },
-  es: { name: "ES", home: "Inicio", portfolio: "Portfolio", blog: "Blog", lab: "Laboratorio" },
+const sections = ["portfolio", "blog", "lab"]
+/** Типы, у которых есть настоящие переводы (hreflang/sitemap alternates). Посты блога/лабы — на одном языке. */
+const translatedTypes = ["page", "portfolio"]
+
+/* ---------- Данные из content/data/*.{lang}.yml ---------- */
+const dataDir = path.resolve("content/data")
+const readData = (name, lang) => {
+  const file = path.join(dataDir, `${name}.${lang}.yml`)
+  const fallback = path.join(dataDir, `${name}.${defaultLang}.yml`)
+  const target = fs.existsSync(file) ? file : fs.existsSync(fallback) ? fallback : null
+  return target ? yaml.load(fs.readFileSync(target, "utf8")) || {} : {}
 }
+/** translationKey страницы → yml-файл с данными для неё */
+const pageDataFiles = { home: "home", about: "about", contacts: "contact" }
 
-const sectionIndexPath = (lang, section) => {
-  if (section === "home" || section === "page") return `/${lang}/`
-  return `/${lang}/${section}/`
-}
-
-const nodePath = (node) => {
-  const { type, lang, slug } = node.frontmatter
-
-  if (type === "page") {
-    return slug ? `/${lang}/${slug}/` : `/${lang}/`
-  }
-
-  if (type === "portfolio") {
-    return `/${lang}/portfolio/${slug}/`
-  }
-
-  if (type === "blog" || type === "lab") {
-    return `/${lang}/${type}/${slug}/`
-  }
-
-  return `/${lang}/`
-}
-
-const buildLanguageLinks = ({ node, allNodes, currentPath, fallbackSection }) => {
-  const { type, translationKey } = node.frontmatter
-
+/* ---------- Языковые ссылки ---------- */
+const languageLinksFor = (node, allNodes, currentPath) => {
+  const { type, translationKey, lang: nodeLang } = node.frontmatter
   return languages.map((lang) => {
-    let path = sectionIndexPath(lang, fallbackSection)
-
-    if (type === "page" || type === "portfolio") {
-      const translated = allNodes.find(
-        (candidate) =>
-          candidate.frontmatter.type === type &&
-          candidate.frontmatter.translationKey === translationKey &&
-          candidate.frontmatter.lang === lang
+    let to = type === "page" ? homePath(lang) : getIndexPath(lang, type)
+    let translated = false
+    if (translatedTypes.includes(type)) {
+      const match = allNodes.find(
+        (c) => c.frontmatter.type === type && c.frontmatter.translationKey === translationKey && c.frontmatter.lang === lang
       )
-      if (translated) path = nodePath(translated)
+      if (match) {
+        to = getContentPath(match.frontmatter)
+        translated = true
+      }
     }
-
-    if (node.frontmatter.lang === lang) {
-      path = currentPath
+    if (nodeLang === lang) {
+      to = currentPath
+      translated = true
     }
-
-    return {
-      lang,
-      label: labels[lang].name,
-      path,
-      isCurrent: node.frontmatter.lang === lang,
-    }
+    return { lang, path: to, isCurrent: nodeLang === lang, translated }
   })
 }
 
-const buildStaticLanguageLinks = ({ lang: currentLang, section, category = null }) => {
-  return languages.map((lang) => {
-    let linkPath = sectionIndexPath(lang, section)
-    if (category) linkPath = `/${lang}/${section}/category/${category}/`
+const staticLanguageLinks = (currentLang, buildPath) =>
+  languages.map((lang) => ({ lang, path: buildPath(lang), isCurrent: currentLang === lang, translated: true }))
 
-    return {
-      lang,
-      label: labels[lang].name,
-      path: linkPath,
-      isCurrent: currentLang === lang,
-    }
-  })
-}
-
-
+/* ---------- Schema ---------- */
 export const createSchemaCustomization = ({ actions }) => {
-  const { createTypes } = actions
-
-  createTypes(`
+  actions.createTypes(`
     type Mdx implements Node {
       frontmatter: MdxFrontmatter
     }
@@ -94,6 +69,7 @@ export const createSchemaCustomization = ({ actions }) => {
       description: String
       excerpt: String
       date: Date @dateformat
+      year: String
       category: String
       categoryLabel: String
       featured: Boolean
@@ -117,33 +93,18 @@ export const createSchemaCustomization = ({ actions }) => {
   `)
 }
 
-const componentWithContent = (template, node) =>
-  `${path.resolve(template)}?__contentFilePath=${node.internal.contentFilePath}`
+const withContent = (template, node) => `${template}?__contentFilePath=${node.internal.contentFilePath}`
 
 export const createPages = async ({ graphql, actions, reporter }) => {
   const { createPage } = actions
 
   const result = await graphql(`
     query ContentNodesForPages {
-      allMdx {
+      allMdx(filter: { frontmatter: { draft: { ne: true } } }) {
         nodes {
           id
-          internal {
-            contentFilePath
-          }
-          frontmatter {
-            type
-            lang
-            translationKey
-            slug
-            title
-            description
-            date
-            category
-            categoryLabel
-            featured
-            draft
-          }
+          internal { contentFilePath }
+          frontmatter { type lang translationKey slug category categoryLabel }
         }
       }
     }
@@ -154,107 +115,131 @@ export const createPages = async ({ graphql, actions, reporter }) => {
     return
   }
 
-  const nodes = result.data.allMdx.nodes.filter((node) => !node.frontmatter.draft)
-  const pageTemplate = path.resolve(`./src/templates/page.jsx`)
-  const homeTemplate = path.resolve(`./src/templates/home.jsx`)
-  const portfolioTemplate = path.resolve(`./src/templates/portfolio.jsx`)
-  const postTemplate = path.resolve(`./src/templates/post.jsx`)
-  const listingTemplate = path.resolve(`./src/templates/listing.jsx`)
-  const categoryTemplate = path.resolve(`./src/templates/category.jsx`)
+  const nodes = result.data.allMdx.nodes
+  const tpl = (name) => path.resolve(`./src/templates/${name}.jsx`)
+  const siteData = Object.fromEntries(languages.map((lang) => [lang, readData("site", lang)]))
 
   nodes.forEach((node) => {
-    const { type, lang, slug } = node.frontmatter
-    const currentPath = nodePath(node)
-    const section = type === "page" ? (slug ? "page" : "home") : type
-    const fallbackSection = type === "page" ? "page" : type
-    const languageLinks = buildLanguageLinks({ node, allNodes: nodes, currentPath, fallbackSection })
+    const { type, lang, slug, translationKey } = node.frontmatter
+    if (!languages.includes(lang)) {
+      reporter.warn(`Skipping ${node.internal.contentFilePath}: unknown lang "${lang}"`)
+      return
+    }
+    const currentPath = getContentPath(node.frontmatter)
+    const isHome = type === "page" && !slug
+    const dataName = type === "page" ? pageDataFiles[translationKey] : null
 
-    const sharedContext = {
+    const context = {
       id: node.id,
       lang,
       type,
-      section,
+      section: isHome ? "home" : type === "page" ? translationKey : type,
+      translationKey: translationKey || null,
       currentPath,
-      languageLinks,
-      labels: labels[lang],
+      hasTranslations: translatedTypes.includes(type),
+      languageLinks: languageLinksFor(node, nodes, currentPath),
+      site: siteData[lang],
+      data: dataName ? readData(dataName, lang) : null,
     }
 
-    if (type === "page") {
-      createPage({
-        path: currentPath,
-        component: componentWithContent(slug ? pageTemplate : homeTemplate, node),
-        context: sharedContext,
-      })
+    let template = null
+    if (isHome) template = tpl("home")
+    else if (type === "page") template = tpl("page")
+    else if (type === "portfolio") template = tpl("portfolio")
+    else if (type === "blog" || type === "lab") template = tpl("post")
+    if (!template) return
 
-      if (!slug && lang === defaultLang) {
-        createPage({
-          path: `/`,
-          component: componentWithContent(homeTemplate, node),
-          context: {
-            ...sharedContext,
-            currentPath: `/`,
-            languageLinks: buildLanguageLinks({ node, allNodes: nodes, currentPath: `/`, fallbackSection }),
-          },
-        })
-      }
-    }
+    createPage({ path: currentPath, component: withContent(template, node), context })
 
-    if (type === "portfolio") {
+    // RU-главная дополнительно доступна по "/"
+    if (isHome && lang === defaultLang) {
       createPage({
-        path: currentPath,
-        component: componentWithContent(portfolioTemplate, node),
-        context: sharedContext,
-      })
-    }
-
-    if (type === "blog" || type === "lab") {
-      createPage({
-        path: currentPath,
-        component: componentWithContent(postTemplate, node),
-        context: sharedContext,
+        path: `/`,
+        component: withContent(template, node),
+        // canonical и hreflang у "/" указывают на /ru (см. Seo), в sitemap "/" не попадает
+        context: { ...context, currentPath: `/`, canonicalPath: homePath(defaultLang) },
       })
     }
   })
 
+  /* Списки разделов: /{lang}/folio, /{lang}/blog, /{lang}/lab */
   languages.forEach((lang) => {
-    ;["portfolio", "blog", "lab"].forEach((section) => {
+    sections.forEach((section) => {
+      const currentPath = getIndexPath(lang, section)
       createPage({
-        path: sectionIndexPath(lang, section),
-        component: listingTemplate,
+        path: currentPath,
+        component: tpl("listing"),
         context: {
           lang,
           type: section,
           section,
-          currentPath: sectionIndexPath(lang, section),
-          languageLinks: buildStaticLanguageLinks({ lang, section }),
-          labels: labels[lang],
+          currentPath,
+          hasTranslations: true,
+          languageLinks: staticLanguageLinks(lang, (l) => getIndexPath(l, section)),
+          site: siteData[lang],
         },
       })
+    })
+
+    /* 404 на каждом языке: /ru/404, /en/404, /es/404 (+ src/pages/404.jsx для "/404") */
+    createPage({
+      path: `/${lang}/404`,
+      component: tpl("not-found"),
+      context: {
+        lang,
+        type: "404",
+        section: "404",
+        currentPath: `/${lang}/404`,
+        languageLinks: staticLanguageLinks(lang, (l) => `/${l}/404`),
+        site: siteData[lang],
+      },
     })
   })
 
-  const categoryPairs = new Set()
+  /* Категории — только для языков, где есть материалы этой категории */
+  const categories = new Map()
   nodes
-    .filter((node) => ["blog", "lab"].includes(node.frontmatter.type) && node.frontmatter.category)
-    .forEach((node) => categoryPairs.add(`${node.frontmatter.type}:${node.frontmatter.category}`))
-
-  categoryPairs.forEach((pair) => {
-    const [section, category] = pair.split(":")
-
-    languages.forEach((lang) => {
-      createPage({
-        path: `/${lang}/${section}/category/${category}/`,
-        component: categoryTemplate,
-        context: {
-          lang,
-          type: section,
-          section,
-          category,
-          currentPath: `/${lang}/${section}/category/${category}/`,
-          languageLinks: buildStaticLanguageLinks({ lang, section, category }),
-          labels: labels[lang],
-        },
-      })
+    .filter((n) => ["blog", "lab"].includes(n.frontmatter.type) && n.frontmatter.category)
+    .forEach((n) => {
+      const { type, lang, category, categoryLabel } = n.frontmatter
+      categories.set(`${lang}:${type}:${category}`, { lang, type, category, label: categoryLabel || category })
     })
+
+  categories.forEach(({ lang, type, category, label }) => {
+    const currentPath = getCategoryPath(lang, type, category)
+    createPage({
+      path: currentPath,
+      component: tpl("category"),
+      context: {
+        lang,
+        type,
+        section: type,
+        category,
+        categoryLabel: label,
+        currentPath,
+        hasTranslations: false,
+        // посты на одном языке: ссылки ведут на раздел других языков
+        languageLinks: languages.map((l) => ({
+          lang: l,
+          path: l === lang ? currentPath : getIndexPath(l, type),
+          isCurrent: l === lang,
+          translated: l === lang,
+        })),
+        site: siteData[lang],
+      },
+    })
+  })
+}
+
+/* Глобальная 404 (/404, /404.html, dev-404): добавляем данные сайта, чтобы футер и боковые ссылки не были пустыми. */
+export const onCreatePage = ({ page, actions }) => {
+  if (!/^\/(404|404\.html|dev-404-page)\/?$/.test(page.path)) return
+  if (page.context?.site) return
+  actions.deletePage(page)
+  actions.createPage({
+    ...page,
+    context: { ...page.context, lang: defaultLang, section: "404", site: readData("site", defaultLang),
+      sites: Object.fromEntries(languages.map((l) => [l, readData("site", l)])),
+    },
   })
 }

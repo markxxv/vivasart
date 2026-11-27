@@ -1,0 +1,67 @@
+hero:
+  watermark: Design
+  title: Desarrollo web
+  accent: en España y Suecia
+  subtitle: Diseñador web, programador, Digital Marketing Expert
+  caption: — CTO at Zaltsman Media —
+intro:
+  title: ¡Hola!
+  subtitle: Me llamo Mark
+  photo: /img/mark_vi.webp
+  photoAlt: Mark — diseñador y desarrollador web
+  text:
+    - Llevo más de 15 años creando webs geniales e identidades corporativas.
+    - Vivo en la ciudad más bonita del mundo — Barcelona — y paso los veranos en Escania. Trabajo con clientes de todo el mundo.
+    - Tengo amplia experiencia en programación y diseño gráfico, y un equipo de especialistas digitales de Zaltsman Media listo para llevar tu negocio más lejos.
+services:
+  - icon: app-window
+    title: Aplicaciones web
+    text: Desarrollo aplicaciones web y CRM a medida, diseño bases de datos y APIs complejas.
+  - icon: brain-circuit
+    title: Soluciones IA / ML
+    text: Integro IA y machine learning — traducción automática, antispam, clasificación de datos, personalización.
+  - icon: pen-tool
+    title: Diseño web
+    text: Diseño atractivo que vende tu producto, muestra sus mejores lados y transmite los valores de tu marca.
+  - icon: monitor-smartphone
+    title: Creación de webs
+    text: Webs y tiendas online de cualquier complejidad con una interfaz clara y navegación cómoda.
+  - icon: gauge
+    title: Optimización
+    text: Sigo las últimas recomendaciones de Google. Las webs están listas para posicionarse desde el lanzamiento.
+  - icon: messages-square
+    title: Consultoría
+    text: Ayudo a encontrar puntos débiles de productos online, definir la arquitectura y mejorar UX y embudo de ventas.
+skills:
+  lead: Mis principales áreas de trabajo y las herramientas que uso
+  groups:
+    - title: A qué me dedico
+      items: [Desarrollo full-stack, e-commerce, Diseño UI/UX, Desarrollo de CRM, Aplicaciones web, Consultoría]
+    - title: Tecnologías
+      items: [Diseño web y maquetación, JavaScript / React / Vue, Node.js, PHP / Laravel, Python, Craft CMS]
+    - title: Herramientas
+      items: [macOS, VS Code / WebStorm, Vite, Docker, Figma, Adobe Photoshop]
+clients:
+  lead: He trabajado con líderes del mercado, desde grandes empresas rusas hasta marcas internacionales como General Electric y Schmitz Cargobull.
+  logos:
+    - { src: /img/clients/client-01.gif, alt: Rostec }
+    - { src: /img/clients/client-02.gif, alt: RZD }
+    - { src: /img/clients/client-03.gif, alt: General Electric }
+    - { src: /img/clients/client-04.gif, alt: Schmitz Cargobull }
+    - { src: /img/clients/client-05.gif, alt: Crocus Expo }
+    - { src: /img/clients/client-06.gif, alt: MCD }
+pricing:
+  lead: Rango aproximado de precios para trabajos típicos. El precio final depende del proyecto.
+  groups:
+    - title: Consultoría
+      rows:
+        - { label: Auditoría web, price: desde 500€ }
+        - { label: Prototipado, price: desde 1000€ }
+        - { label: Consulta, price: desde 100€, unit: /hora }
+        - { label: Soporte técnico, price: desde 100€, unit: /hora }
+    - title: Desarrollo web
+      rows:
+        - { label: Landing page, price: desde 1500€ }
+        - { label: Web corporativa, price: desde 3000€ }
+        - { label: Tienda online, price: desde 5000€ }
+        - { label: CRM / app web, price: desde 8000€ }

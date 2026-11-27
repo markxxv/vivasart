@@ -1,0 +1,16 @@
+
+countries:
+  - name: Spain
+    flag: "🇪🇸"
+    code: "+34"
+    phone: "722 677 726"
+    phoneHref: "tel:+34722677726"
+    email: markvivas2@gmail.com
+    current: true
+  - name: Sweden
+    flag: "🇸🇪"
+    code: "+46"
+    phone: "764 315 715"
+    phoneHref: "tel:+46764315715"
+    email: markvivas2@gmail.com
+    current: false
