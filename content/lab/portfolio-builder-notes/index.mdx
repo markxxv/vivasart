@@ -1,0 +1,30 @@
+---
+type: lab
+lang: es
+translationKey: "portfolio-builder-notes"
+slug: "portfolio-builder-notes"
+title: "Notas sobre portfolio builder"
+seoTitle: "Notas sobre portfolio builder"
+description: "Un ejemplo de arquitectura para casos de portfolio."
+excerpt: "Un ejemplo de arquitectura para casos de portfolio."
+date: "2026-06-10"
+category: "gatsby"
+categoryLabel: "Gatsby"
+cover: ./cover.jpg
+coverAlt: "Notas sobre portfolio builder cover"
+---
+
+Lab materials are MDX-first and can contain many code examples.
+
+```jsx title="src/components/Example.jsx" {2,5-7}
+export default function ExampleCard({ title }) {
+  return (
+    <article className="content_card">
+      <p className="section_kicker">Demo</p>
+      <h3>{title}</h3>
+    </article>
+  )
+}
+```
+
+You can use fenced code blocks with a title and highlighted lines. The styling is controlled in `src/styles/app.css`.

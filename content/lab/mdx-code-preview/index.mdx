@@ -1,0 +1,30 @@
+---
+type: lab
+lang: en
+translationKey: "mdx-code-preview"
+slug: "mdx-code-preview"
+title: "Beautiful MDX code previews"
+seoTitle: "Beautiful MDX code previews"
+description: "A lab note with highlighted code blocks and copy buttons."
+excerpt: "A lab note with highlighted code blocks and copy buttons."
+date: "2026-06-27"
+category: "mdx"
+categoryLabel: "MDX"
+cover: ./cover.jpg
+coverAlt: "Beautiful MDX code previews cover"
+---
+
+Lab materials are MDX-first and can contain many code examples.
+
+```jsx title="src/components/Example.jsx" {2,5-7}
+export default function ExampleCard({ title }) {
+  return (
+    <article className="content_card">
+      <p className="section_kicker">Demo</p>
+      <h3>{title}</h3>
+    </article>
+  )
+}
+```
+
+You can use fenced code blocks with a title and highlighted lines. The styling is controlled in `src/styles/app.css`.

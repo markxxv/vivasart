@@ -1,0 +1,30 @@
+---
+type: lab
+lang: ru
+translationKey: "tailwind-semantic-css"
+slug: "tailwind-semantic-css"
+title: "Семантический CSS поверх Tailwind"
+seoTitle: "Семантический CSS поверх Tailwind"
+description: "Как держать JSX чистым и писать классы через @apply."
+excerpt: "Как держать JSX чистым и писать классы через @apply."
+date: "2026-06-19"
+category: "css"
+categoryLabel: "CSS"
+cover: ./cover.jpg
+coverAlt: "Семантический CSS поверх Tailwind cover"
+---
+
+Lab materials are MDX-first and can contain many code examples.
+
+```jsx title="src/components/Example.jsx" {2,5-7}
+export default function ExampleCard({ title }) {
+  return (
+    <article className="content_card">
+      <p className="section_kicker">Demo</p>
+      <h3>{title}</h3>
+    </article>
+  )
+}
+```
+
+You can use fenced code blocks with a title and highlighted lines. The styling is controlled in `src/styles/app.css`.
